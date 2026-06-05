@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle Admin — Sociolla AI Chatbot v4.1 Brand EN</title>
+<style>
+:root{
+  --bg:#0f1117;--sidebar:#111827;--card:#1f2937;--card2:#111827;
+  --border:#374151;--border2:#1f2937;
+  --pink:#E91E8C;--green:#22c55e;--yellow:#fbbf24;--red:#ef4444;--purple:#a78bfa;--blue:#3b82f6;
+  --text:#f9fafb;--text2:#d1d5db;--text3:#9ca3af;--text4:#6b7280;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;overflow:hidden;font-size:13px;}
+.topbar{background:var(--sidebar);border-bottom:1px solid var(--border);padding:0 20px;height:50px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.tb-logo{color:var(--pink);font-size:14px;font-weight:800;}
+.tb-ver{background:var(--card);color:var(--text3);font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;}
+.tb-badge{font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;background:#1e3a5f;color:#93c5fd;}
+.tb-env{margin-left:8px;font-size:11px;color:var(--text4);}
+.tb-env span{color:var(--purple);}
+.tb-save{margin-left:auto;background:var(--pink);border:none;color:#fff;padding:6px 18px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;}
+.tb-save:hover{opacity:.85;}
+.tb-saved{margin-left:8px;font-size:11px;color:var(--green);display:none;}
+.layout{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:230px;background:var(--sidebar);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:10px 0;}
+.sb-sec{font-size:9px;color:var(--text4);font-weight:700;padding:14px 16px 5px;letter-spacing:.8px;text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text3);border-left:3px solid transparent;transition:all .12s;}
+.sb-item:hover{background:rgba(255,255,255,.04);color:var(--text2);}
+.sb-item.active{background:rgba(233,30,140,.08);color:var(--pink);border-left-color:var(--pink);}
+.sb-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.sb-tag{margin-left:auto;font-size:9px;padding:1px 5px;border-radius:3px;font-weight:700;}
+.t-new{background:#1e3a5f;color:#93c5fd;}
+.t-ok{background:#14532d;color:#86efac;}
+.t-v4{background:#3b1f5e;color:#c4b5fd;}
+.t-fut{background:#1c1c3a;color:#a78bfa;}
+.main{flex:1;overflow-y:auto;padding:24px 28px;}
+.page{display:none;}.page.active{display:block;}
+.ph{margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--border2);}
+.ph h1{font-size:18px;font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.ph p{font-size:12px;color:var(--text3);line-height:1.6;max-width:720px;}
+.ph-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.ph-tag{font-size:10px;padding:2px 9px;border-radius:4px;font-weight:700;}
+.tag-new{background:#1e3a5f;color:#93c5fd;}
+.tag-ok{background:#14532d;color:#86efac;}
+.tag-v4{background:#3b1f5e;color:#c4b5fd;}
+.tag-warn{background:#422006;color:#fde68a;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;}
+.card-hdr{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.card-hdr h3{font-size:13px;font-weight:700;color:var(--text);}
+.ch-sub{font-size:10px;color:var(--text4);margin-top:2px;}
+.card-body{padding:16px;}
+.card-note{padding:9px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--yellow);background:rgba(251,191,36,.04);}
+.card-note.info{color:#93c5fd;background:rgba(59,130,246,.04);}
+.card-note.ok{color:var(--green);background:rgba(34,197,94,.04);}
+.form-row{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--border2);}
+.form-row:last-child{border-bottom:none;}
+.form-label{font-size:11px;font-weight:700;color:var(--text2);padding-top:3px;}
+.form-sub{font-size:10px;color:var(--text4);margin-top:2px;line-height:1.4;}
+.form-ctrl{display:flex;flex-direction:column;gap:5px;}
+input[type=text],input[type=email],input[type=time],input[type=number],textarea,select{background:var(--card2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px;padding:7px 10px;width:100%;font-family:inherit;transition:border-color .15s;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink);}
+textarea{resize:vertical;min-height:54px;line-height:1.5;}
+select{cursor:pointer;}
+.hint{font-size:10px;color:var(--text4);margin-top:2px;line-height:1.5;}
+.toggle-wrap{display:flex;align-items:center;gap:8px;}
+.toggle{position:relative;width:40px;height:22px;cursor:pointer;flex-shrink:0;}
+.toggle input{display:none;}
+.ts{position:absolute;inset:0;background:#374151;border-radius:11px;transition:.2s;}
+.ts::after{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;}
+.toggle input:checked + .ts{background:var(--green);}
+.toggle input:checked + .ts::after{transform:translateX(18px);}
+.toggle-lbl{font-size:12px;color:var(--text2);}
+.notice{border-radius:7px;padding:10px 14px;font-size:11px;line-height:1.6;margin-bottom:12px;display:flex;gap:8px;}
+.notice::before{flex-shrink:0;}
+.notice.warn{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);color:var(--yellow);}
+.notice.info{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.25);color:#93c5fd;}
+.notice.ok{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.25);color:var(--green);}
+.notice.v4{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.25);color:#c4b5fd;}
+.tabs{display:flex;gap:0;margin-bottom:16px;border-bottom:1px solid var(--border);overflow-x:auto;}
+.tab{padding:8px 15px;font-size:12px;font-weight:600;color:var(--text4);cursor:pointer;border-bottom:2px solid transparent;transition:all .12s;white-space:nowrap;margin-bottom:-1px;}
+.tab:hover{color:var(--text2);}
+.tab.active{color:var(--pink);border-bottom-color:var(--pink);}
+.tab-content{display:none;}.tab-content.active{display:block;}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:700;color:var(--text4);padding:7px 10px;text-align:left;border-bottom:1px solid var(--border);background:rgba(0,0,0,.15);}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--border2);vertical-align:middle;}
+.tbl td input[type=text],.tbl td input[type=number]{padding:5px 8px;font-size:11px;}
+.tbl tr:last-child td{border-bottom:none;}
+.kb{background:var(--card2);color:var(--text4);font-size:10px;padding:2px 7px;border-radius:4px;font-family:monospace;}
+.kb.pk{background:rgba(233,30,140,.12);color:var(--pink);}
+.kb.bl{background:rgba(59,130,246,.12);color:#93c5fd;}
+.kb.gn{background:rgba(34,197,94,.12);color:var(--green);}
+.kb.pu{background:rgba(167,139,250,.12);color:#c4b5fd;}
+.kb.or{background:rgba(249,115,22,.12);color:#fb923c;}
+.pill-list{display:flex;flex-direction:column;gap:6px;}
+.pill-item{background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:9px 12px;display:flex;align-items:center;gap:10px;}
+.pi-drag{color:var(--text4);cursor:grab;font-size:14px;user-select:none;}
+.pi-num{background:var(--border);color:var(--text3);font-size:10px;font-weight:700;width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pi-ct{flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.pi-ct input[type=text]{flex:1;min-width:120px;}
+.pi-ct select{min-width:160px;}
+.pi-del{background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--text4);padding:3px 8px;cursor:pointer;font-size:11px;}
+.pi-del:hover{border-color:var(--red);color:var(--red);}
+.add-btn{background:transparent;border:1px dashed var(--border);border-radius:7px;color:var(--text4);padding:8px 12px;font-size:12px;cursor:pointer;width:100%;text-align:center;transition:all .12s;margin-top:8px;display:block;}
+.add-btn:hover{border-color:var(--pink);color:var(--pink);}
+.sel-sm{background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:11px;padding:5px 8px;border-radius:5px;cursor:pointer;}
+.sel-sm:focus{outline:none;border-color:var(--pink);}
+.msg-item{padding:11px 0;border-bottom:1px solid var(--border2);}
+.msg-item:last-child{border-bottom:none;}
+.msg-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.msg-num{background:var(--card2);color:var(--purple);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;font-family:monospace;flex-shrink:0;}
+.msg-name{font-size:12px;font-weight:700;color:var(--text2);}
+.msg-flow{font-size:10px;color:var(--text4);margin-left:auto;}
+.msg-v4{font-size:9px;background:#3b1f5e;color:#c4b5fd;padding:1px 5px;border-radius:3px;font-weight:700;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+.stat-val{font-size:22px;font-weight:800;margin-bottom:2px;}
+.stat-lbl{font-size:10px;color:var(--text4);}
+.stat-delta{font-size:11px;margin-top:4px;}
+.d-up{color:var(--green);}.d-dn{color:var(--red);}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.bar-lbl{font-size:11px;color:var(--text3);width:90px;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;background:var(--border2);border-radius:4px;height:18px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:6px;font-size:10px;font-weight:700;color:#fff;}
+.bar-pct{font-size:11px;color:var(--text3);width:36px;flex-shrink:0;}
+.user-table{width:100%;border-collapse:collapse;font-size:12px;}
+.user-table th{background:var(--card2);color:var(--text4);font-size:10px;font-weight:700;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);}
+.user-table td{padding:9px 12px;border-bottom:1px solid var(--border2);color:var(--text2);}
+.ub-btn{background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--text4);font-size:10px;padding:3px 10px;cursor:pointer;}
+.ub-btn:hover{border-color:var(--green);color:var(--green);}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+/* ── Drag-to-reorder ─────────────────────────────────── */
+.drag-handle{cursor:grab;color:var(--text4);font-size:15px;padding:0 6px;user-select:none;flex-shrink:0;}
+.drag-handle:active{cursor:grabbing;}
+tr.drag-over{background:rgba(233,30,140,.08);outline:2px dashed var(--pink);}
+tr.dragging{opacity:.4;}
+.tbl td:first-child{width:36px;}
+
+/* ── Drag-to-reorder rows ──────────────────────────── */
+.drag-handle{cursor:grab;color:var(--text4);font-size:14px;padding:0 4px;user-select:none;}
+.drag-handle:active{cursor:grabbing;}
+tr.drag-over{outline:2px dashed var(--pink);background:rgba(233,30,140,.06);}
+tr.dragging{opacity:.35;}
+.pill-item.dragging{opacity:.35;}
+
+/* ── Intent Hub Payload field ────────────────────────────────── */
+textarea.intent-payload{
+  font-family:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;
+  font-size:10px;
+  line-height:1.5;
+  resize:vertical;
+  min-height:42px;
+  padding:5px 8px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:5px;
+  color:var(--text3);
+  width:100%;
+  transition:border-color .15s;
+}
+textarea.intent-payload:focus{outline:none;border-color:var(--purple);color:var(--text);}
+textarea.intent-payload.json-ok{border-color:rgba(34,197,94,.4);}
+textarea.intent-payload.json-err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.04);}
+.payload-status{font-size:9px;margin-top:2px;font-family:monospace;}
+.payload-status.ok{color:var(--green);}
+.payload-status.err{color:var(--red);}
+.payload-status.txt{color:var(--text4);}
+
+select.multi-concern{
+  min-height:72px;
+  padding:4px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  color:var(--text);
+  font-size:11px;
+  width:100%;
+}
+select.multi-concern option{
+  padding:3px 6px;
+  border-radius:3px;
+  margin:1px 0;
+}
+select.multi-concern option:checked{
+  background:rgba(233,30,140,0.25);
+  color:var(--pink);
+}
+.multi-hint{font-size:9px;color:var(--text4);margin-top:3px;font-style:italic;}
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail" data-bg-color="#0f1117">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect x="120" y="160" width="220" height="480" rx="14" fill="#111827"/>
+    <rect x="380" y="160" width="700" height="70" rx="12" fill="#1f2937"/>
+    <rect x="380" y="260" width="700" height="380" rx="14" fill="#1f2937"/>
+    <circle cx="600" cy="120" r="34" fill="#E91E8C"/>
+    <rect x="160" y="230" width="140" height="20" rx="6" fill="#E91E8C"/>
+    <rect x="160" y="290" width="120" height="16" rx="6" fill="#374151"/>
+    <rect x="160" y="330" width="130" height="16" rx="6" fill="#374151"/>
+    <rect x="160" y="370" width="110" height="16" rx="6" fill="#374151"/>
+    <rect x="430" y="320" width="240" height="22" rx="6" fill="#374151"/>
+    <rect x="430" y="380" width="600" height="14" rx="6" fill="#374151"/>
+    <rect x="430" y="420" width="540" height="14" rx="6" fill="#374151"/>
+    <rect x="930" y="172" width="120" height="46" rx="10" fill="#E91E8C"/>
+  </svg>
+</template>
+
+<div class="topbar">
+  <span class="tb-logo">⚙️ Oracle Admin</span>
+  <span class="tb-ver">Sociolla AI Chatbot v4.1 Brand</span>
+  <span class="tb-badge">20260519 · v4.1.5</span>
+  <div class="tb-env">📁 Source: <span>Chatbot_Prototype_v4.0_Brand.html</span></div>
+  <div class="tb-env" style="margin-left:0;border-left:1px solid var(--border);padding-left:12px;">🔗 <span id="currentHashDisplay" style="color:var(--purple);font-family:monospace;font-size:10px;">#m1</span></div>
+  <button id="copyUrlBtn" onclick="copyCurrentUrl()" style="background:transparent;border:1px solid var(--border);color:var(--text3);padding:5px 12px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;" onmouseover="this.style.borderColor='var(--pink)';this.style.color='var(--pink)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text3)'">🔗 Copy URL</button>
+  <button class="tb-save" onclick="doSave()">💾 Save Changes</button>
+  <span class="tb-saved" id="savedMsg">✓ Saved</span>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div class="sb-sec">📦 Configuration</div>
+  <div class="sb-item active" onclick="showPage('m1',this)"><div class="sb-icon">🎛️</div><span>M1 — Quick Actions</span><span class="sb-tag t-ok">EXISTS</span></div>
+  <div class="sb-item" onclick="showPage('m2',this)"><div class="sb-icon">✨</div><span>M2 — Recommendations v3</span><span class="sb-tag t-ok">EXISTS</span></div>
+  <div class="sb-item" onclick="showPage('m_oos',this)"><div class="sb-icon">🔄</div><span>A2 — OOS Alternatives</span><span class="sb-tag t-v4">v4 UPDATE</span></div>
+  <div class="sb-item" onclick="showPage('m3',this)"><div class="sb-icon">🎧</div><span>M3 — CS & Working Hours</span><span class="sb-tag t-v4">v4 UPDATE</span></div>
+  <div class="sb-item" onclick="showPage('m4',this)"><div class="sb-icon">💬</div><span>M4 — Chatbot Messages</span><span class="sb-tag t-ok">EXISTS</span></div>
+  <div class="sb-item" onclick="showPage('m5',this)"><div class="sb-icon">🤖</div><span>M5 — AI Clarification</span><span class="sb-tag t-ok">EXISTS</span></div>
+  <div class="sb-sec" style="margin-top:8px;">✅ Already Available</div>
+  <div class="sb-item" onclick="showPage('m6',this)"><div class="sb-icon">🚫</div><span>M6 — User & Spam</span><span class="sb-tag t-ok">EXISTS</span></div>
+  <div class="sb-sec" style="margin-top:8px;">🔮 Future</div>
+  <div class="sb-item" onclick="showPage('m7',this)"><div class="sb-icon">📊</div><span>M7 — Analitik</span><span class="sb-tag t-fut">FUTURE</span></div>
+  <div class="sb-sec" style="margin-top:10px;">Info</div>
+  <div style="padding:8px 16px;font-size:10px;color:var(--text4);line-height:1.7;">
+    Source of truth:<br><span style="color:var(--purple);">Chatbot_Prototype_v4.0_Brand.html</span><br><br>
+    Update order:<br>HTML → Oracle Admin → XLSX → MD
+  </div>
+</div>
+
+<div class="main">
+
+<!-- M1 -->
+<div class="page active" id="page-m1">
+  <div class="ph">
+    <h1>🎛️ M1 — Quick Action Pills</h1>
+    <p>Pills shown on the chatbot landing page. Manage order, labels, and target flows. Changes apply immediately.</p>
+    <div class="ph-tags"><span class="ph-tag tag-ok">✅ Already Available</span><span class="ph-tag tag-warn">Applied immediately — changes are visible in real time</span></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div><h3>Global Settings</h3><div class="ch-sub">#5 Max Pills · #6 Master Switch</div></div></div>
+    <div class="card-body">
+      <div class="form-row">
+        <div><div class="form-label">#6 — Enable Landing Pills</div><div class="form-sub">Main switch for all pills at once</div></div>
+        <div class="form-ctrl"><div class="toggle-wrap"><label class="toggle"><input type="checkbox" checked onchange="updateToggle(this)"><span class="ts"></span></label><span class="toggle-lbl" id="lbl-master-pills">ON — Pills displayed</span></div><div class="hint">Turn off only if there is a serious bug. All pills are hidden when OFF.</div></div>
+      </div>
+      <div class="form-row">
+        <div><div class="form-label">#5 — Max Pills Displayed</div><div class="form-sub">Range: 3–8. Default: 6</div></div>
+        <div class="form-ctrl"><input type="number" value="6" min="3" max="8" style="width:80px;"><div class="hint">If active pills exceed the limit → only items from order 1 up to the max are shown.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div><h3>Pill List</h3><div class="ch-sub">#1 Label · #2 Target Flow · #3 Active · #4 Order</div></div></div>
+    <div class="card-body">
+      <div class="notice info">💡 Drag ⠿ to change the order. Order = display order in the chatbot, NOT popularity ranking.</div>
+      <div class="pill-list" id="pillList">
+        <div class="pill-item"><span class="pi-drag">⠿</span><div class="pi-num">1</div><div class="pi-ct"><input type="text" value="📦 Track Order" maxlength="20" style="width:160px;"><select><option value="cek_pesanan" selected>cek_pesanan → A1 Track Order</option><option value="cari_produk">cari_produk → A2 Search</option><option value="rekomendasi">rekomendasi → A3 Recommendations</option><option value="bandingkan_produk">bandingkan_produk → A4 Compare</option><option value="cari_toko">cari_toko → A6 Find Store</option><option value="ajukan_cs">ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button></div>
+        <div class="pill-item"><span class="pi-drag">⠿</span><div class="pi-num">2</div><div class="pi-ct"><input type="text" value="🔍 Search Product" maxlength="20" style="width:160px;"><select><option value="cek_pesanan">cek_pesanan → A1 Track Order</option><option value="cari_produk" selected>cari_produk → A2 Search</option><option value="rekomendasi">rekomendasi → A3 Recommendations</option><option value="bandingkan_produk">bandingkan_produk → A4 Compare</option><option value="cari_toko">cari_toko → A6 Find Store</option><option value="ajukan_cs">ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button></div>
+        <div class="pill-item"><span class="pi-drag">⠿</span><div class="pi-num">3</div><div class="pi-ct"><input type="text" value="✨ Recommendations" maxlength="20" style="width:160px;"><select><option value="cek_pesanan">cek_pesanan → A1 Track Order</option><option value="cari_produk">cari_produk → A2 Search</option><option value="rekomendasi" selected>rekomendasi → A3 Recommendations</option><option value="bandingkan_produk">bandingkan_produk → A4 Compare</option><option value="cari_toko">cari_toko → A6 Find Store</option><option value="ajukan_cs">ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button></div>
+        <div class="pill-item"><span class="pi-drag">⠿</span><div class="pi-num">4</div><div class="pi-ct"><input type="text" value="⚖️ Compare" maxlength="20" style="width:160px;"><select><option value="cek_pesanan">cek_pesanan → A1 Track Order</option><option value="cari_produk">cari_produk → A2 Search</option><option value="rekomendasi">rekomendasi → A3 Recommendations</option><option value="bandingkan_produk" selected>bandingkan_produk → A4 Compare</option><option value="cari_toko">cari_toko → A6 Find Store</option><option value="ajukan_cs">ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button></div>
+        <div class="pill-item"><span class="pi-drag">⠿</span><div class="pi-num">5</div><div class="pi-ct"><input type="text" value="📍 Find Store" maxlength="20" style="width:160px;"><select><option value="cek_pesanan">cek_pesanan → A1 Track Order</option><option value="cari_produk">cari_produk → A2 Search</option><option value="rekomendasi">rekomendasi → A3 Recommendations</option><option value="bandingkan_produk">bandingkan_produk → A4 Compare</option><option value="cari_toko" selected>cari_toko → A6 Find Store</option><option value="ajukan_cs">ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button></div>
+        <div class="pill-item"><span class="pi-drag">⠿</span><div class="pi-num">6</div><div class="pi-ct"><input type="text" value="🎧 Contact CS" maxlength="20" style="width:160px;"><select><option value="cek_pesanan">cek_pesanan → A1 Track Order</option><option value="cari_produk">cari_produk → A2 Search</option><option value="rekomendasi">rekomendasi → A3 Recommendations</option><option value="bandingkan_produk">bandingkan_produk → A4 Compare</option><option value="cari_toko">cari_toko → A6 Find Store</option><option value="ajukan_cs" selected>ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button></div>
+      </div>
+      <button class="add-btn" onclick="addPill()">+ Add New Pill</button>
+    </div>
+    <div class="card-note">⚠️ Labels are shown directly in the mobile chatbot — ideally max ~15 characters.</div>
+  </div>
+</div>
+
+<!-- M2 -->
+<div class="page" id="page-m2">
+  <div class="ph">
+    <h1>✨ M2 — Recommendations <span style="font-size:12px;background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:5px;font-weight:700;">v3 — Intent First</span></h1>
+    <p>A3 flow configuration. v3 architecture: users choose <strong>the goal first</strong> (not category). Each use case has its own flow.</p>
+    <div class="ph-tags"><span class="ph-tag tag-ok">✅ Already Available</span><span class="ph-tag tag-warn">Architecture: Hub → Q1/Q2/Q3/Q4 → Results</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div><h3>🎛️ Intent Hub — Use Case Cards</h3><div class="ch-sub">Cards shown on the Recommendations landing page</div></div></div>
+    <div class="card-body">
+      <div class="notice info">💡 <strong>Card Title</strong> = text the user sees. <strong>Subtitle</strong> = short description. <strong>Payload</strong> = JSON/free text sent to the backend when the card is tapped. <strong>Questionnarie</strong> cannot be changed — connected to the flow code.</div>
+      <table class="tbl" id="intentHubTable">
+        <tr><th style="width:28px;"></th><th style="width:38px;">Icon</th><th style="width:180px;">Card Title (max 28 chars)</th><th style="width:220px;">Subtitle (max 55 chars)</th><th>Payload <span style="font-weight:400;color:var(--text4);font-size:9px;">— sent to backend · JSON or free text</span></th><th style="width:60px;text-align:center;">Active</th><th style="width:75px;text-align:center;">Questionnaries</th></tr>
+        <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><input type="text" value="🎯" style="width:34px;text-align:center;font-size:15px;"></td>
+          <td><input type="text" value="Based on My Skin Condition" style="width:100%;" maxlength="28"></td>
+          <td><input type="text" value="Tell me your skin concern, I’ll find the right fit" style="width:100%;" maxlength="55"></td>
+          <td><textarea class="intent-payload" rows="2" spellcheck="false" placeholder='{"flow":"Q1","intent":"skin_goal"}'>{"flow":"Q1","intent":"skin_goal","step":"goal_picker"}</textarea></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><select class="sel-sm" style="width:60px;"><option value="Q1" selected>Q1</option><option value="Q2">Q2</option><option value="Q6">Q6</option></select></td>
+        </tr>
+        <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><input type="text" value="💰" style="width:34px;text-align:center;font-size:15px;"></td>
+          <td><input type="text" value="Based on Budget" style="width:100%;" maxlength="28"></td>
+          <td><input type="text" value="Tell me your budget, I’ll filter the best options" style="width:100%;" maxlength="55"></td>
+          <td><textarea class="intent-payload" rows="2" spellcheck="false" placeholder='{"flow":"Q1","intent":"skin_goal"}'>{"flow":"Q2","intent":"budget_filter","step":"budget_picker"}</textarea></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><select class="sel-sm" style="width:60px;"><option value="Q2" selected>Q2</option><option value="Q5">Q5</option><option value="Q6">Q6</select></td>
+        </tr>
+        <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><input type="text" value="🎁" style="width:34px;text-align:center;font-size:15px;"></td>
+          <td><input type="text" value="Find a Gift" style="width:100%;" maxlength="28"></td>
+          <td><input type="text" value="For Valentine’s Day, birthdays, or special moments" style="width:100%;" maxlength="55"></td>
+          <td><textarea class="intent-payload" rows="2" spellcheck="false" placeholder='{"flow":"Q1","intent":"skin_goal"}'>{"flow":"Q3","intent":"gift_finder","step":"occasion_picker"}</textarea></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><select class="sel-sm" style="width:60px;"><option value="Q3">Q3</option><option value="Q2">Q2</option></select></td>
+        </tr>
+        <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><input type="text" value="⭐" style="width:34px;text-align:center;font-size:15px;"></td>
+          <td><input type="text" value="Most Loved" style="width:100%;" maxlength="28"></td>
+          <td><input type="text" value="Products with the best ratings & reviews on Sociolla" style="width:100%;" maxlength="55"></td>
+          <td><textarea class="intent-payload" rows="2" spellcheck="false" placeholder='{"flow":"Q1","intent":"skin_goal"}'>{"flow":"Q4","intent":"top_rated","step":"category_picker"}</textarea></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><select class="sel-sm" style="width:60px;"><option value="Q4" selected>Q4</option><option value="Q5">Q5</option><option value="Q6">Q6</option></select></td>
+        </tr>
+      </table>
+      <button class="add-btn" onclick="addIntentCard()">+ Add Q Card</button>
+    </div>
+    <div class="card-note">ℹ️ Product Detail is not here — it appears automatically from the "↗️ Detail" button on product result cards. Q6 (OOS Alternative) has been moved to A2 Search — triggered contextually when a searched product is out of stock.</div>
+    <div class="card-note info">📦 <strong>Payload</strong> is sent verbatim to the backend when the card is tapped. Use JSON for structured data (validated in real time), or free text for a simple string. This field is <strong>not</strong> shown to users — it is only consumed by the backend/chatbot engine. Useful example keys: <code style="background:var(--card2);padding:1px 5px;border-radius:3px;font-size:10px;">flow, intent, step, category, concern, preset_filters</code></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'t-uc1')">🎯 Q1 — Skin Goal</div>
+    <div class="tab" onclick="switchTab(this,'t-uc2')">💰 Q2 — Budget</div>
+    <div class="tab" onclick="switchTab(this,'t-uc3')">🎁 Q3 — Gift</div>
+    <div class="tab" onclick="switchTab(this,'t-uc5')">⭐ Q4 — Top Rated</div>
+    <div class="tab" onclick="switchTab(this,'t-shared')">🔧 Q5 — Shared Config</div>
+    <div class="tab" onclick="switchTab(this,'t-brand')">🏷️ Q6 — Brand Picker</div>
+  </div>
+
+  <div class="tab-content active" id="t-uc1">
+    <div class="notice info">🎯 <strong>Q1:</strong> Users choose a skin goal/problem. The system maps it → category + concern → brand (optional) → budget → results. Logged-in users can use their saved Beauty Profile.</div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Goal Mapping</h3><div class="ch-sub">Goal options shown to users · Mapped to category + concern API key</div></div><div style="font-size:11px;color:var(--text4);">Step Q1-1</div></div>
+      <div class="card-body">
+        <div class="notice v4" style="margin-bottom:12px;">🆕 <strong>v4.1:</strong> Concern keys in goalTable now use <strong>the official Beauty Profile mapping</strong> (from the BP Mapping PDF — 61 concern keys: skin, hair, body). Categories use official slugs from <strong>Sociolla.com</strong>. Brands come from 39 active brands in the Sociolla catalog.</div><div class="notice info">💡 <strong>Goal Label</strong> = everyday language (NOT technical terms). <strong>Category</strong> = internal routing. <strong>Concern Key</strong> = Elasticsearch tag. Multi-select supported.</div>
+        <table class="tbl" id="goalTable">
+          <tr><th style="width:28px;"></th><th style="width:30px;">Icon</th><th>Goal Label <span style="font-weight:400;color:var(--text4);font-size:9px;">(everyday language)</span></th><th style="width:130px;">Category (Sociolla)</th><th style="width:170px;">Concern Key (BP Mapping)</th><th style="width:75px;text-align:center;">Active</th><th style="width:40px;"></th></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="💡" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Brighten skin" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_1"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering">kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif">kulit_sensitif</option><option value="jerawat">jerawat</option><option value="garis_halus">garis_halus</option><option value="flek_hitam">flek_hitam</option><option value="pori_besar">pori_besar</option><option value="kulit_kusam" selected>kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="🔴" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Acne & oily skin" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_2"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering">kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif">kulit_sensitif</option><option value="jerawat" selected>jerawat</option><option value="garis_halus">garis_halus</option><option value="flek_hitam">flek_hitam</option><option value="pori_besar">pori_besar</option><option value="kulit_kusam">kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="💧" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Dry & dull skin" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_3"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering" selected>kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif">kulit_sensitif</option><option value="jerawat">jerawat</option><option value="garis_halus">garis_halus</option><option value="flek_hitam">flek_hitam</option><option value="pori_besar">pori_besar</option><option value="kulit_kusam">kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="🌸" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Sensitive & irritated skin" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_4"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering">kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif" selected>kulit_sensitif</option><option value="jerawat">jerawat</option><option value="garis_halus">garis_halus</option><option value="flek_hitam">flek_hitam</option><option value="pori_besar">pori_besar</option><option value="kulit_kusam">kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="⏳" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Prevent early aging" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_5"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering">kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif">kulit_sensitif</option><option value="jerawat">jerawat</option><option value="garis_halus" selected>garis_halus</option><option value="flek_hitam">flek_hitam</option><option value="pori_besar">pori_besar</option><option value="kulit_kusam">kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="🔲" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Large pores & blackheads" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_6"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering">kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif">kulit_sensitif</option><option value="jerawat">jerawat</option><option value="garis_halus">garis_halus</option><option value="flek_hitam">flek_hitam</option><option value="pori_besar" selected>pori_besar</option><option value="kulit_kusam">kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="😶" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Dark spots & blemishes" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_7"><option value="kulit_normal">kulit_normal</option><option value="kulit_kering">kulit_kering</option><option value="kulit_berminyak">kulit_berminyak</option><option value="kulit_kombinasi">kulit_kombinasi</option><option value="kulit_sensitif">kulit_sensitif</option><option value="jerawat">jerawat</option><option value="garis_halus">garis_halus</option><option value="flek_hitam" selected>flek_hitam</option><option value="pori_besar">pori_besar</option><option value="kulit_kusam">kulit_kusam</option><option value="kantung_mata_gelap">kantung_mata_gelap</option><option value="komedo">komedo</option><option value="selulit">selulit</option><option value="stretch_marks">stretch_marks</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="🪮" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Hair loss" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare">skincare</option><option value="makeup">makeup</option><option value="hair-care" selected>hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_8"><option value="rambut_hitam">rambut_hitam</option><option value="rambut_cokelat">rambut_cokelat</option><option value="rambut_diwarnai">rambut_diwarnai</option><option value="rambut_normal">rambut_normal</option><option value="rambut_lurus">rambut_lurus</option><option value="rambut_keriting">rambut_keriting</option><option value="rambut_berombak">rambut_berombak</option><option value="kulit_kepala_berminyak">kulit_kepala_berminyak</option><option value="kulit_kepala_berketombe">kulit_kepala_berketombe</option><option value="rambut_rontok" selected>rambut_rontok</option><option value="rambut_kusam">rambut_kusam</option><option value="rambut_bercabang">rambut_bercabang</option><option value="rambut_frizzy">rambut_frizzy</option><option value="rambut_mudah_patah">rambut_mudah_patah</option><option value="rambut_beruban">rambut_beruban</option><option value="rambut_sulit_diatur">rambut_sulit_diatur</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="💈" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Split ends & dull hair" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare">skincare</option><option value="makeup">makeup</option><option value="hair-care" selected>hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_9"><option value="rambut_hitam">rambut_hitam</option><option value="rambut_cokelat">rambut_cokelat</option><option value="rambut_diwarnai">rambut_diwarnai</option><option value="rambut_normal">rambut_normal</option><option value="rambut_lurus">rambut_lurus</option><option value="rambut_keriting">rambut_keriting</option><option value="rambut_berombak">rambut_berombak</option><option value="kulit_kepala_berminyak">kulit_kepala_berminyak</option><option value="kulit_kepala_berketombe">kulit_kepala_berketombe</option><option value="rambut_rontok">rambut_rontok</option><option value="rambut_kusam">rambut_kusam</option><option value="rambut_bercabang" selected>rambut_bercabang</option><option value="rambut_frizzy">rambut_frizzy</option><option value="rambut_mudah_patah">rambut_mudah_patah</option><option value="rambut_beruban">rambut_beruban</option><option value="rambut_sulit_diatur">rambut_sulit_diatur</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="❄️" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Dandruff & oily scalp" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare">skincare</option><option value="makeup">makeup</option><option value="hair-care" selected>hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_10"><option value="rambut_hitam">rambut_hitam</option><option value="rambut_cokelat">rambut_cokelat</option><option value="rambut_diwarnai">rambut_diwarnai</option><option value="rambut_normal">rambut_normal</option><option value="rambut_lurus">rambut_lurus</option><option value="rambut_keriting">rambut_keriting</option><option value="rambut_berombak">rambut_berombak</option><option value="kulit_kepala_berminyak">kulit_kepala_berminyak</option><option value="kulit_kepala_berketombe" selected>kulit_kepala_berketombe</option><option value="rambut_rontok">rambut_rontok</option><option value="rambut_kusam">rambut_kusam</option><option value="rambut_bercabang">rambut_bercabang</option><option value="rambut_frizzy">rambut_frizzy</option><option value="rambut_mudah_patah">rambut_mudah_patah</option><option value="rambut_beruban">rambut_beruban</option><option value="rambut_sulit_diatur">rambut_sulit_diatur</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="💄" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Look fresh & natural" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare">skincare</option><option value="makeup" selected>makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_11"><option value="brightening">brightening</option><option value="coverage">coverage</option><option value="long_lasting">long_lasting</option><option value="natural_look" selected>natural_look</option><option value="lip_color">lip_color</option><option value="eye_makeup">eye_makeup</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+            <td><span class="drag-handle">⠿</span></td><td><input type="text" value="🧴" style="width:26px;text-align:center;"></td>
+            <td><input type="text" value="Dry & dull body skin" style="width:100%;"></td>
+            <td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare">skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care" selected>body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td>
+            <td><select multiple class="sel-sm multi-concern" id="concern_sel_12"><option value="kulit_tubuh_normal">kulit_tubuh_normal</option><option value="kulit_tubuh_kering" selected>kulit_tubuh_kering</option><option value="kulit_tubuh_sensitif">kulit_tubuh_sensitif</option><option value="kulit_bersisik">kulit_bersisik</option><option value="kulit_kasar">kulit_kasar</option><option value="kulit_kusam_tubuh">kulit_kusam_tubuh</option><option value="kulit_kemerahan">kulit_kemerahan</option><option value="jerawat_punggung">jerawat_punggung</option><option value="ketiak_gelap">ketiak_gelap</option></select></td>
+            <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+            <td><button class="pi-del" onclick="delRow(this)">✕</button></td>
+          </tr>
+        </table>
+        <button class="add-btn" onclick="addGoalRow()">+ Add Goal</button>
+      </div>
+      <div class="card-note">⚠️ Use everyday language — avoid technical terms like "hyperpigmentation". Write "dull skin" or "dark spots".</div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Beauty Profile Integration</h3><div class="ch-sub">Logged-in user — pre-fill from saved Beauty Profile</div></div></div>
+      <div class="card-body">
+        <div class="form-row">
+          <div><div class="form-label">Auto Pre-fill for Logged-in Users</div><div class="form-sub">If ON: skip goal picker, show saved concern + confirm/change option</div></div>
+          <div class="form-ctrl"><div class="toggle-wrap"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label><span class="toggle-lbl">ON — Skip goal picker if BP is available</span></div><div class="hint">If the BP API fails, silently fall back to manual goal picker. Users never see an error.</div></div>
+        </div>
+        <div class="form-row" style="border-bottom:none;">
+          <div><div class="form-label">BP Confirmation Message</div><div class="form-sub">Shown to logged-in users when BP is available. Variable: {concern}</div></div>
+          <div class="form-ctrl"><textarea rows="2">Your skin profile is saved 🌸 {concern}. Use it now or choose manually?</textarea></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="t-uc2">
+    <div class="notice info">💰 <strong>Q2:</strong> Budget first, then category. Reduces price anxiety before product exploration.</div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Budget Options</h3><div class="ch-sub">Displayed budget options · Mapped to Elasticsearch price filters</div></div><div style="font-size:11px;color:var(--text4);">Langkah Q2-1</div></div>
+      <div class="card-body">
+        <table class="tbl" id="uc2BudgetTable">
+          <tr><th style="width:28px;"></th><th style="width:30px;">Icon</th><th>Display Label</th><th style="width:120px;">Min Price (Rp)</th><th style="width:120px;">Max Price (Rp)</th><th style="width:90px;">Sort</th><th style="width:75px;text-align:center;">Active</th><th style="width:40px;"></th></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💰" style="width:26px;text-align:center;"></td><td><input type="text" value="Under Rp100k" style="width:100%;"></td><td><input type="number" value="0" style="width:100px;"></td><td><input type="number" value="100000" style="width:100px;"></td><td><select class="sel-sm" style="width:80px;"><option value="rating" selected>Rating</option><option value="review_count">Reviews</option><option value="price_asc">Price ↑</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💳" style="width:26px;text-align:center;"></td><td><input type="text" value="Rp100k – 200k" style="width:100%;"></td><td><input type="number" value="100000" style="width:100px;"></td><td><input type="number" value="200000" style="width:100px;"></td><td><select class="sel-sm" style="width:80px;"><option value="rating" selected>Rating</option><option value="review_count">Reviews</option><option value="price_asc">Price ↑</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🛍️" style="width:26px;text-align:center;"></td><td><input type="text" value="Rp200k – 500k" style="width:100%;"></td><td><input type="number" value="200000" style="width:100px;"></td><td><input type="number" value="500000" style="width:100px;"></td><td><select class="sel-sm" style="width:80px;"><option value="rating" selected>Rating</option><option value="review_count">Reviews</option><option value="price_asc">Price ↑</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr id="budget-nolimit-uc2" style="opacity:.6;"><td><span style="color:var(--text4);padding:0 6px;font-size:12px;">🔒</span></td><td><input type="text" value="✨" style="width:26px;text-align:center;" disabled></td><td><input type="text" value="No budget limit" style="width:100%;" disabled></td><td colspan="2" style="color:var(--text4);font-size:11px;vertical-align:middle;padding-left:10px;">— no filter, sorted by rating</td><td><select class="sel-sm" style="width:80px;"><option value="rating" selected>Rating</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked disabled><span class="ts"></span></label></td><td></td></tr>
+        </table>
+        <button class="add-btn" onclick="addQ2BudgetRow()">+ Add Budget Tier</button>
+      </div>
+      <div class="card-note">⚠️ "No budget limit" is always last and cannot be deleted — an escape hatch for users who do not want price filters.</div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="t-uc3">
+    <div class="notice info">🎁 <strong>Q3:</strong> Occasion-first. Users choose a moment (Valentine, birthday, etc.), then budget. Results show gift sets + available top-rated products.</div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Occasion Options</h3><div class="ch-sub">Moments displayed as pills — enable/disable based on campaign season</div></div><div style="font-size:11px;color:var(--text4);">Langkah Q3-1</div></div>
+      <div class="card-body">
+        <div class="notice warn">⚠️ <strong>Seasonal management:</strong> Enable Valentine's Day and Mother's Day ONLY during the relevant period. Use the toggle to activate them during the campaign week.</div>
+        <table class="tbl" id="occasionTable">
+          <tr><th style="width:28px;"></th><th style="width:30px;">Icon</th><th style="width:160px;">Occasion Label</th><th>ES Tag / Context Key</th><th style="width:85px;">From (DD/MM)</th><th style="width:85px;">Until (DD/MM)</th><th style="width:75px;text-align:center;">Active</th><th style="width:40px;"></th></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💝" style="width:26px;text-align:center;"></td><td><input type="text" value="Valentine's Day" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_romantic" selected>gift_set_romantic</option><option value="gift_set_general">gift_set_general</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set">skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" value="01/02" style="width:73px;"></td><td><input type="text" value="14/02" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🎂" style="width:26px;text-align:center;"></td><td><input type="text" value="Birthday" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_romantic">gift_set_romantic</option><option value="gift_set_general" selected>gift_set_general</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set">skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" value="—" style="width:73px;"></td><td><input type="text" value="—" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🌺" style="width:26px;text-align:center;"></td><td><input type="text" value="Mother's Day" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_romantic">gift_set_romantic</option><option value="gift_set_general">gift_set_general</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set" selected>skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" value="08/05" style="width:73px;"></td><td><input type="text" value="12/05" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💑" style="width:26px;text-align:center;"></td><td><input type="text" value="Anniversary" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_romantic" selected>gift_set_romantic</option><option value="gift_set_general">gift_set_general</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set">skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" value="—" style="width:73px;"></td><td><input type="text" value="—" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🎓" style="width:26px;text-align:center;"></td><td><input type="text" value="Graduation" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_romantic">gift_set_romantic</option><option value="gift_set_general" selected>gift_set_general</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set">skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" value="—" style="width:73px;"></td><td><input type="text" value="—" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🌙" style="width:26px;text-align:center;"></td><td><input type="text" value="Eid" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_romantic">gift_set_romantic</option><option value="gift_set_general" selected>gift_set_general</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set">skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" value="—" style="width:73px;"></td><td><input type="text" value="—" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+        </table>
+        <button class="add-btn" onclick="addOccasionRow()">+ Add Occasion</button>
+      </div>
+      <div class="card-note">ℹ️ "Active From/Until" is informational — admins must enable/disable manually. Auto-scheduling is planned for a future release.</div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Gift Budget Tier</h3><div class="ch-sub">Separate from Q2 — usually higher ranges for gifts</div></div></div>
+      <div class="card-body">
+        <table class="tbl" id="uc3BudgetTable">
+          <tr><th style="width:28px;"></th><th style="width:30px;">Icon</th><th>Display Label</th><th style="width:115px;">Min (Rp)</th><th style="width:115px;">Maks (Rp)</th><th style="width:75px;text-align:center;">Active</th><th style="width:40px;"></th></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💰" style="width:26px;text-align:center;"></td><td><input type="text" value="Under Rp150k" style="width:100%;"></td><td><input type="number" value="0" style="width:95px;"></td><td><input type="number" value="150000" style="width:95px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💳" style="width:26px;text-align:center;"></td><td><input type="text" value="Rp150k – 300k" style="width:100%;"></td><td><input type="number" value="150000" style="width:95px;"></td><td><input type="number" value="300000" style="width:95px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🛍️" style="width:26px;text-align:center;"></td><td><input type="text" value="Rp300k – 600k" style="width:100%;"></td><td><input type="number" value="300000" style="width:95px;"></td><td><input type="number" value="600000" style="width:95px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💎" style="width:26px;text-align:center;"></td><td><input type="text" value="Above Rp600k" style="width:100%;"></td><td><input type="number" value="600000" style="width:95px;"></td><td><input type="text" value="—" style="width:95px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+        </table>
+        <button class="add-btn" onclick="addQ3BudgetRow()">+ Add Budget Tier Hadiah</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="t-uc5">
+    <div class="notice info">⭐ <strong>Q4:</strong> Social proof flow. Users choose a category → chatbot shows products sorted by rating × review score.</div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Top Rated Category Grid</h3><div class="ch-sub">2-column grid — tap to choose and show results immediately</div></div><div style="font-size:11px;color:var(--text4);">Langkah Q5-1</div></div>
+      <div class="card-body">
+        <div class="notice v4">🆕 <strong>v4.0:</strong> Q4 has separate categories from Q2 — card subtitles can differ. Each card shows an icon, category name, and short description.</div>
+        <table class="tbl" id="uc5CatTable">
+          <tr><th style="width:28px;"></th><th style="width:30px;">Icon</th><th style="width:130px;">Category Label</th><th style="width:190px;">Card Subtitle <span style="font-weight:400;color:var(--text4);font-size:9px;">(under the label)</span></th><th>API Key</th><th style="width:90px;">Sort Method</th><th style="width:75px;text-align:center;">Active</th><th style="width:40px;"></th></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="✨" style="width:26px;text-align:center;"></td><td><input type="text" value="Skincare" style="width:100%;"></td><td><input type="text" value="Serum, moisturizer, sunscreen" style="width:100%;"></td><td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="haircare">haircare</option><option value="makeup">makeup</option><option value="bodycare">bodycare</option></select></td><td><select class="sel-sm" style="width:85px;"><option value="rating_x_review" selected>rating×reviews</option><option value="rating">rating only</option><option value="review_count">review count</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💆" style="width:26px;text-align:center;"></td><td><input type="text" value="Haircare" style="width:100%;"></td><td><input type="text" value="Shampoo, conditioner, treatment" style="width:100%;"></td><td><select class="sel-sm"><option value="skincare">skincare</option><option value="haircare" selected>haircare</option><option value="makeup">makeup</option><option value="bodycare">bodycare</option></select></td><td><select class="sel-sm" style="width:85px;"><option value="rating_x_review" selected>rating×reviews</option><option value="rating">rating only</option><option value="review_count">review count</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💄" style="width:26px;text-align:center;"></td><td><input type="text" value="Makeup" style="width:100%;"></td><td><input type="text" value="Lip, base, eye makeup" style="width:100%;"></td><td><select class="sel-sm"><option value="skincare">skincare</option><option value="haircare">haircare</option><option value="makeup" selected>makeup</option><option value="bodycare">bodycare</option></select></td><td><select class="sel-sm" style="width:85px;"><option value="rating_x_review" selected>rating×reviews</option><option value="rating">rating only</option><option value="review_count">review count</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🧴" style="width:26px;text-align:center;"></td><td><input type="text" value="Body Care" style="width:100%;"></td><td><input type="text" value="Lotion, scrub, body wash" style="width:100%;"></td><td><select class="sel-sm"><option value="skincare">skincare</option><option value="haircare">haircare</option><option value="makeup">makeup</option><option value="bodycare" selected>bodycare</option></select></td><td><select class="sel-sm" style="width:85px;"><option value="rating_x_review" selected>rating×reviews</option><option value="rating">rating only</option><option value="review_count">review count</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+        </table>
+        <button class="add-btn" onclick="addQ5CatRow()">+ Add Category</button>
+      </div>
+      <div class="card-note">ℹ️ "rating × reviews" method = weighted score (avg_rating × log(review_count)). Prevents 5.0 products from 2 reviews dominating results.</div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="t-shared">
+    <div class="notice info">🔧 <strong>Q5 — Shared Config:</strong> Applies to all use cases. Categories here are also used by A2 Search.</div>
+    <div class="card">
+      <div class="card-hdr"><div><h3>Category List</h3><div class="ch-sub">13 active categories from Sociolla.com — A2 Search and all Q flows use this list · v4.1: data from category_tableview.xlsx</div></div></div>
+      <div class="card-body">
+        <div class="notice v4">🆕 <strong>v4.0:</strong> Complete categories from Sociolla.com (13 L1 categories, SQL IDs available). Data is taken from category_tableview.xlsx.</div>
+        <table class="tbl" id="catTable">
+          <tr><th style="width:28px;"></th><th style="width:30px;">Icon</th><th>Category Label <span style="font-weight:400;color:var(--text4);font-size:9px;">(from Sociolla.com)</span></th><th style="width:130px;">API Key / Slug</th><th style="width:75px;text-align:center;">Active</th><th style="width:40px;"></th></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="✨" style="width:26px;text-align:center;"></td><td><input type="text" value="Skincare" style="width:100%;"></td><td><span class="kb" title="SQL ID: 140">skincare</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💄" style="width:26px;text-align:center;"></td><td><input type="text" value="Makeup" style="width:100%;"></td><td><span class="kb" title="SQL ID: 139">makeup</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💆" style="width:26px;text-align:center;"></td><td><input type="text" value="Hair Care" style="width:100%;"></td><td><span class="kb" title="SQL ID: 141">hair-care</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🧴" style="width:26px;text-align:center;"></td><td><input type="text" value="Bath & Body" style="width:100%;"></td><td><span class="kb" title="SQL ID: 143">bath-body</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🎁" style="width:26px;text-align:center;"></td><td><input type="text" value="Gift Set" style="width:100%;"></td><td><span class="kb" title="SQL ID: 276">gift-set</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🪥" style="width:26px;text-align:center;"></td><td><input type="text" value="Accessories" style="width:100%;"></td><td><span class="kb" title="SQL ID: 144">accessories</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🌸" style="width:26px;text-align:center;"></td><td><input type="text" value="Fragrance" style="width:100%;"></td><td><span class="kb" title="SQL ID: 145">fragrance</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🧔" style="width:26px;text-align:center;"></td><td><input type="text" value="Men" style="width:100%;"></td><td><span class="kb" title="SQL ID: 440">s-n-ph-m-cho-nam</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🦷" style="width:26px;text-align:center;"></td><td><input type="text" value="Oral Care" style="width:100%;"></td><td><span class="kb" title="SQL ID: 6288">ch-m-s-c-r-ng-mi-ng</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🧼" style="width:26px;text-align:center;"></td><td><input type="text" value="Sanitary" style="width:100%;"></td><td><span class="kb" title="SQL ID: 6289">v-sinh-c-nh-n</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="🪒" style="width:26px;text-align:center;"></td><td><input type="text" value="Shaving & Grooming" style="width:100%;"></td><td><span class="kb" title="SQL ID: 6290">shaving-grooming</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💅" style="width:26px;text-align:center;"></td><td><input type="text" value="Nail Care" style="width:100%;"></td><td><span class="kb" title="SQL ID: 6291">nail-care</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+          <tr draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)"><td><span class="drag-handle">⠿</span></td><td><input type="text" value="💊" style="width:26px;text-align:center;"></td><td><input type="text" value="Daily Essentials" style="width:100%;"></td><td><span class="kb" title="SQL ID: 26">daily-essentials</span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td></tr>
+        </table>
+        <button class="add-btn" onclick="addCatRow()">+ Add Category</button>
+      </div>
+      <div class="card-note">ℹ️ "Active" = category available in all Q flows and A2 Search. Category data from Sociolla.com (SQL IDs in tooltip on hover).</div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="t-brand">
+    <div class="notice v4">🏷️ <strong>Q6 — Brand Picker:</strong> Optional step shown before results — users filter by favorite brand or pick "All Brands". Appears in Q1, Q4, and A2 Search. Always optional.</div>
+<div class="notice v4">🆕 New v4.0 feature: users can filter results by favorite brand. Shown as an optional step before results. "All Brands" is always the first and most prominent choice (hero button).</div>
+
+  <div class="card">
+    <div class="card-hdr"><div><h3>Global Brand Picker Settings</h3><div class="ch-sub">Applies to all flows that show the brand picker</div></div></div>
+    <div class="card-body">
+      <div class="form-row"><div><div class="form-label">Enable Brand Picker</div><div class="form-sub">Master switch for all flows at once</div></div><div class="form-ctrl"><div class="toggle-wrap"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label><span class="toggle-lbl">ON — Brand picker appears in all relevant flows</span></div><div class="hint">Turn off if there is a bug or a business decision not to show the brand filter.</div></div></div>
+      <div class="form-row"><div><div class="form-label">Max Brands in Main Grid</div><div class="form-sub">Popular brands are shown directly, the rest under the "+X more" button</div></div><div class="form-ctrl"><input type="number" value="6" min="3" max="9" style="width:80px;"><div class="hint">Default 6 (3 columns × 2 rows) — fits on mobile screens without scrolling. Max 9.</div></div></div>
+      <div class="form-row"><div><div class="form-label">Flows Showing Brand Picker</div><div class="form-sub">Check which flows will show the brand selection step</div></div>
+        <div class="form-ctrl">
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:5px;"><input type="checkbox" checked> A2 — Search (after keyword is submitted)</label>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:5px;"><input type="checkbox" checked> Q1 — Skin Goal (after budget)</label>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:5px;color:#6b7280;"><input type="checkbox" disabled> Q2 — Budget (after category) — <span style="color:#ef4444;font-size:10px;font-weight:700;">REMOVED 28 May 2026 — brand step dihapus dari Q2 flow</span></label>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;"><input type="checkbox" checked> Q4 — Top Rated (after category)</label>
+          <div class="hint" style="margin-top:5px;">Q3 Gift and Q6 OOS do not show the brand picker — not relevant for those contexts.</div>
+        </div>
+      </div>
+      <div class="form-row" style="border-bottom:none;"><div><div class="form-label">"All Brands" Button Label</div><div class="form-sub">Text on the hero button that is always shown first</div></div><div class="form-ctrl"><input type="text" value="All Brands"><div class="hint">Subtext "Show the best from all brands" is already hardcoded in the code.</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr">
+      <div><h3>Brand Catalog</h3><div class="ch-sub">26 active brands — order 1–6 shown directly in the main grid, order 7+ under the "+X more" button</div></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="brandCatFilter" onchange="filterBrandRows(this.value)" class="sel-sm" style="width:auto;">
+          <option value="all">All</option><option value="skincare">Skincare</option><option value="makeup">Makeup</option><option value="haircare">Haircare</option><option value="bodycare">Bodycare</option>
+        </select>
+        <input type="text" id="brandSearch" placeholder="Search brand..." oninput="filterBrandSearch(this.value)" style="width:140px;padding:5px 9px;font-size:12px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;">
+      </div>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="notice info" style="margin:12px 16px 0;">💡 <strong>Order 1–6</strong> = shown directly in the brand picker grid. <strong>Order 7+</strong> = appears after user clicks "+X more". <strong>Show as Popular</strong> = included in the main grid (must be consistent with order). <strong>Active</strong> = brand appears in search results.</div>
+      <table class="tbl" id="brandTable" style="margin-top:8px;">
+        <tr><th style="width:28px;"></th><th style="width:38px;">Logo</th><th>Brand Name <span style="font-weight:400;color:var(--text4);font-size:9px;">(from Sociolla.com — 39 brands)</span></th><th style="width:120px;">Category</th><th style="width:85px;text-align:center;">Show as Popular</th><th style="width:75px;text-align:center;">Active</th></tr>
+        <tr data-bcat="skincare,makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#E91E8C;">S</div></td>
+          <td><strong>Somethinc</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#c2185b;">SK</div></td>
+          <td><strong>Skintific</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#0369a1;">CX</div></td>
+          <td><strong>COSRX</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare,makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#15803d;">W</div></td>
+          <td><strong>Wardah</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f9fafb;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#374151;">TO</div></td>
+          <td><strong>The Ordinary</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1d4ed8;">CV</div></td>
+          <td><strong>CeraVe</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#166534;">Ce</div></td>
+          <td><strong>Cetaphil</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1e40af;">LR</div></td>
+          <td><strong>La Roche-Posay</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare,makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#15803d;">in</div></td>
+          <td><strong>innisfree</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare,makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d97706;">Em</div></td>
+          <td><strong>Emina</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#9d174d;">Az</div></td>
+          <td><strong>Azarine</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#b45309;">Ol</div></td>
+          <td><strong>Olay</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#15803d;">Po</div></td>
+          <td><strong>Pond's</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare,hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#166534;">Ga</div></td>
+          <td><strong>Garnier</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1d4ed8;">Ne</div></td>
+          <td><strong>Neutrogena</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fffbeb;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#92400e;">Su</div></td>
+          <td><strong>Sulwhasoo</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#0369a1;">La</div></td>
+          <td><strong>Laneige</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare,makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d4af37;">EL</div></td>
+          <td><strong>Estee Lauder</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="skincare,makeup,hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d4af37;">LP</div></td>
+          <td><strong>L'Oreal Paris</strong></td>
+          <td style="font-size:11px;color:var(--text4);">skincare, makeup, hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup,skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#be185d;">Pi</div></td>
+          <td><strong>Pixy</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup, skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#be185d;">BL</div></td>
+          <td><strong>BLP Beauty</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fdf4ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#7e22ce;">Im</div></td>
+          <td><strong>Implora</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#be185d;">Fo</div></td>
+          <td><strong>Focallure</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#0f172a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#f9a8d4;">Lx</div></td>
+          <td><strong>Luxcrime</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#9d174d;">MO</div></td>
+          <td><strong>Make Over</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#f9a8d4;">NY</div></td>
+          <td><strong>NYX</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="makeup" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1a1a1a;">Mb</div></td>
+          <td><strong>Maybelline</strong></td>
+          <td style="font-size:11px;color:var(--text4);">makeup</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#a16207;">Pa</div></td>
+          <td><strong>Pantene</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1d4ed8;">TR</div></td>
+          <td><strong>TRESemmé</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#7c3aed;">MK</div></td>
+          <td><strong>MAKARIZO</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#166534;">HE</div></td>
+          <td><strong>Herbal Essences</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d97706;">Ss</div></td>
+          <td><strong>Sunsilk</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1e40af;">Cl</div></td>
+          <td><strong>Clear</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="hair-care,body-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#15803d;">Do</div></td>
+          <td><strong>Dove</strong></td>
+          <td style="font-size:11px;color:var(--text4);">hair-care, body-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="body-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1d4ed8;">Va</div></td>
+          <td><strong>Vaseline</strong></td>
+          <td style="font-size:11px;color:var(--text4);">body-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="body-care,skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#9d174d;">Sc</div></td>
+          <td><strong>Scarlett</strong></td>
+          <td style="font-size:11px;color:var(--text4);">body-care, skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="body-care,skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d97706;">Ci</div></td>
+          <td><strong>Citra</strong></td>
+          <td style="font-size:11px;color:var(--text4);">body-care, skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="body-care,skincare" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#1d4ed8;">Ni</div></td>
+          <td><strong>Nivea</strong></td>
+          <td style="font-size:11px;color:var(--text4);">body-care, skincare</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+        <tr data-bcat="body-care" draggable="true" ondragstart="rowDragStart(event)" ondragover="rowDragOver(event)" ondragend="rowDragEnd(event)" ondrop="rowDrop(event)">
+          <td><span class="drag-handle">⠿</span></td>
+          <td><div style="width:30px;height:30px;border-radius:5px;background:#fce4f3;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#be185d;">Mr</div></td>
+          <td><strong>Marina</strong></td>
+          <td style="font-size:11px;color:var(--text4);">body-care</td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" ><span class="ts"></span></label></td>
+          <td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>
+        </tr>
+      </table>
+    </div>
+    <div class="card-note">ℹ️ Brands order 1–6 with "Show as Popular" ON = shown directly in the main grid. Order 7+ = appears after user clicks "+X more". "Active" toggle = brand available in chatbot search results.</div>
+  </div>
+  </div>
+</div>
+
+<!-- M OOS -->
+<div class="page" id="page-m_oos">
+  <div class="ph">
+    <h1>🔄 A2 — OOS Alternatives <span style="font-size:12px;background:#3b1f5e;color:#c4b5fd;padding:2px 8px;border-radius:5px;font-weight:700;">v4.0 UPDATE</span></h1>
+    <p>Configure trigger behaviour and alternative results when a product searched in A2 Search is out of stock. This flow is <strong>contextual</strong> — it activates automatically after the search result detects an OOS product, not as a separate menu entry.</p>
+    <div class="ph-tags"><span class="ph-tag tag-v4">🆕 v4.0: Moved from Recommendations Hub → contextual inside A2 Search</span><span class="ph-tag tag-warn">Trigger: product found but stock = 0</span></div>
+  </div>
+  <div class="notice v4">🆕 <strong>v4.0 Change:</strong> Q6 is no longer in the Recommendations menu. This flow now activates automatically when A2 Search detects an OOS product — the chatbot immediately offers alternatives in-context without the user needing to navigate to a different menu.</div>
+
+  <div class="card">
+    <div class="card-hdr"><div><h3>Trigger & Alternative Offer Display</h3><div class="ch-sub">When and how the chatbot offers OOS alternatives to the user</div></div></div>
+    <div class="card-body">
+      <div class="form-row"><div><div class="form-label">Enable OOS Alternatives</div><div class="form-sub">Master switch — if OFF, chatbot only shows an out-of-stock message with no alternative offer</div></div><div class="form-ctrl"><div class="toggle-wrap"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label><span class="toggle-lbl">ON — Offer alternatives when product is OOS</span></div></div></div>
+      <div class="form-row"><div><div class="form-label">Alternative Offer Message</div><div class="form-sub">Appears directly below the OOS product card. Variable: {product_name}</div></div><div class="form-ctrl"><textarea rows="2">⚠️ {product_name} is currently out of stock. Want me to find similar alternatives that are available now?</textarea><div class="hint">Offer is phrased as a confirmation — user still has the option to decline.</div></div></div>
+      <div class="form-row" style="border-bottom:none;"><div><div class="form-label">Results Banner Text</div><div class="form-sub">Appears above the alternatives list after user confirms. Variable: {product_name}</div></div><div class="form-ctrl"><textarea rows="2">🔄 Here are the best alternatives for {product_name} that are available now:</textarea></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div><h3>OOS Substitution Rules</h3><div class="ch-sub">How to find and sort alternatives for out-of-stock products</div></div></div>
+    <div class="card-body">
+      <div class="form-row"><div><div class="form-label">Price Range Tolerance</div><div class="form-sub">How far from the original price to search</div></div><div class="form-ctrl"><select><option value="20">±20% from original price</option><option value="30">±30% from original price</option><option value="50" selected>±50% from original price</option><option value="any">All prices (no limit)</option></select><div class="hint">Wider tolerance = more alternatives but may be less relevant.</div></div></div>
+      <div class="form-row"><div><div class="form-label">Subcategory Match</div><div class="form-sub">How strictly alternatives must match the product type</div></div><div class="form-ctrl"><select><option value="exact" selected>Exact subcategory (serum → serum only)</option><option value="parent">Parent category (serum → all skincare)</option><option value="loose">Loose match (same concern, any type)</option></select></div></div>
+      <div class="form-row"><div><div class="form-label">Max Alternatives Displayed</div><div class="form-sub">Range: 2–5. Default: 3.</div></div><div class="form-ctrl"><input type="number" value="3" min="2" max="5" style="width:80px;"><div class="hint">3 is optimal — enough choices without confusion.</div></div></div>
+      <div class="form-row" style="border-bottom:none;"><div><div class="form-label">Stock Filter</div><div class="form-sub">Always ON — alternatives must be in stock</div></div><div class="form-ctrl"><div class="toggle-wrap"><label class="toggle"><input type="checkbox" checked disabled><span class="ts"></span></label><span class="toggle-lbl" style="color:var(--text4);">ON — Hardcoded. Cannot be turned off.</span></div></div></div>
+    </div>
+    <div class="card-note">⚠️ Stock filter is hardcoded ON — showing OOS alternatives for an OOS product is not useful.</div>
+  </div>
+</div>
+
+<!-- M3 CS -->
+<div class="page" id="page-m3">
+  <div class="ph">
+    <h1>🎧 M3 — CS & Working Hours <span style="font-size:12px;background:#3b1f5e;color:#c4b5fd;padding:2px 8px;border-radius:5px;font-weight:700;">v4.0 UPDATE</span></h1>
+    <p>CS working hours, holidays, and fallback email configuration. Changes apply immediately in the chatbot.</p>
+    <div class="ph-tags"><span class="ph-tag tag-v4">🆕 v4.0: Working hours 07.00–01.00 + Guest CS Flow without login</span><span class="ph-tag tag-ok">✅ Already Available</span></div>
+  </div>
+  <div class="notice v4">🆕 <strong>v4.0 Changes:</strong> (1) Working hours extended → <strong>07.00–01.00 WIB</strong>. (2) Guests can raise CS without login. (3) Different identifiers: CS active → ask for phone number, CS offline → ask for email.</div>
+
+  <div class="card">
+    <div class="card-hdr"><h3>Weekly Schedule</h3><div class="ch-sub">#16 Active Days · #17 Start Time · #18 End Time</div></div>
+    <div class="card-body">
+      <div id="scheduleGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div><div class="form-label" style="margin-bottom:6px;">#17 CS Start Time</div><input type="time" value="07:00"></div>
+        <div><div class="form-label" style="margin-bottom:6px;">#18 CS End Time <span style="font-size:10px;color:var(--text4);">(01:00 = early morning)</span></div><input type="time" value="01:00"></div>
+      </div>
+      <div class="notice warn" style="margin-top:12px;">⚠️ <strong>v4.0:</strong> CS working hours are now 07.00–01.00 WIB (not 09.00–18.00). The system automatically asks for email outside working hours and phone number when CS is active.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div><h3>Guest CS Flow — Identifier</h3><div class="ch-sub">🆕 v4.0 — Users without an account can raise CS directly without a login wall</div></div></div>
+    <div class="card-body">
+      <div class="notice v4">🆕 Users without an account can raise CS directly. No login wall. The system automatically chooses the right identifier based on working hours.</div>
+      <div class="form-row">
+        <div><div class="form-label">Identifier when CS is Active (07.00–01.00)</div><div class="form-sub">Asked during working hours</div></div>
+        <div class="form-ctrl">
+          <select><option value="hp" selected>📱 Phone Number (used for online & offline cashier purchases)</option><option value="email">📧 Email</option><option value="hp_or_order">📱 Phone Number or Order Number</option></select>
+          <div class="hint">Phone number is primary — used by all online + offline buyers. Skip option is available if users forget the number. No dead end.</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div><div class="form-label">Identifier when CS is Offline</div><div class="form-sub">Asked outside working hours / holidays</div></div>
+        <div class="form-ctrl">
+          <select><option value="email" selected>📧 Email (CS will reply by email according to the queue)</option><option value="hp">📱 Phone Number</option></select>
+          <div class="hint">When CS is offline, chatbot asks for email → sends ticket to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="85e6f6c5f6eae6eceae9e9e4abe6eae8">[email&#160;protected]</a>.</div>
+        </div>
+      </div>
+      <div class="form-row" style="border-bottom:none;">
+        <div><div class="form-label">Email Reply Confirmation Message</div><div class="form-sub">Variables: {email}, {ticket_num}</div></div>
+        <div class="form-ctrl"><textarea rows="2">Our CS team will reply to {email} according to the queue. Your ticket number: {ticket_num}</textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><h3>National Holidays</h3><div class="ch-sub">#19 Date · #20 Name — CS is automatically offline on this day</div></div>
+    <div class="card-body">
+      <div class="notice warn">⚠️ On holidays, CS is automatically offline — chatbot asks for email and forwards to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99faead9eaf6faf0f6f5f5f8b7faf6f4">[email&#160;protected]</a>.</div>
+      <div id="holidayList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
+      <button class="add-btn" onclick="addHoliday()" style="margin-top:0;">+ Add Holiday</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><h3>CS Fallback Email</h3><div class="ch-sub">#21 CS Email · #22 Subject Template · #23 Auto-attach Transcript</div></div>
+    <div class="card-body">
+      <div class="form-row"><div><div class="form-label">#21 CS Email Address</div><div class="form-sub">Fallback email destination when CS is offline</div></div><div class="form-ctrl"><input type="email" value="cs@sociolla.com"></div></div>
+      <div class="form-row"><div><div class="form-label">#22 Email Subject Template</div><div class="form-sub">Variables: {user_name}, {date}, {session_id}, {intent}, {ticket_num}</div></div><div class="form-ctrl"><input type="text" value="[Sociolla Chatbot] Report from {user_name} — Ticket {ticket_num} — {date}"><div class="hint">Max 100 characters. Include at least 1 variable.</div></div></div>
+      <div class="form-row" style="border-bottom:none;"><div><div class="form-label">#23 Auto-attach Transcript</div><div class="form-sub">Always ON is strongly recommended</div></div><div class="form-ctrl"><div class="toggle-wrap"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label><span class="toggle-lbl">ON — Transcript is always attached to CS email</span></div></div></div>
+    </div>
+    <div class="card-note">⚠️ Turn off Auto-attach ONLY if there is a specific privacy/legal issue. Default must be ON.</div>
+  </div>
+</div>
+
+<!-- M4 PESAN -->
+<div class="page" id="page-m4">
+  <div class="ph">
+    <h1>💬 M4 — Chatbot Messages</h1>
+    <p>All text displayed by the chatbot. Variables: <code style="background:var(--card);padding:1px 6px;border-radius:3px;font-size:10px;">{user_name} {concern} {corrected_term} {keyword} {kategori} {brand_name} {suggested_term} {product_name} {ticket_num} {email}</code></p>
+    <div class="ph-tags"><span class="ph-tag tag-ok">✅ Already Available</span><span class="ph-tag tag-v4">🆕 +9 new v4.0 messages (Brand Picker + CS Guest)</span></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'mt-greeting')">Greeting & General</div>
+    <div class="tab" onclick="switchTab(this,'mt-reko')">Recommendations</div>
+    <div class="tab" onclick="switchTab(this,'mt-cs')">CS & Escalation</div>
+    <div class="tab" onclick="switchTab(this,'mt-search')">Search</div>
+    <div class="tab" onclick="switchTab(this,'mt-new')">🆕 New v4.0</div>
+  </div>
+  <div class="tab-content active" id="mt-greeting"><div class="card"><div class="card-hdr"><h3>Greeting & System</h3></div><div class="card-body" id="msgs-greeting"></div></div></div>
+  <div class="tab-content" id="mt-reko"><div class="card"><div class="card-hdr"><h3>Recommendations (Q1–Q6)</h3></div><div class="card-body" id="msgs-reko"></div></div></div>
+  <div class="tab-content" id="mt-cs"><div class="card"><div class="card-hdr"><h3>CS & Escalation</h3></div><div class="card-body" id="msgs-cs"></div></div></div>
+  <div class="tab-content" id="mt-search"><div class="card"><div class="card-hdr"><h3>Product Search (A2)</h3></div><div class="card-body" id="msgs-search"></div></div></div>
+  <div class="tab-content" id="mt-new">
+    <div class="notice v4">🆕 New v4.0 messages — Brand Picker (all flows) and CS Guest Flow (A7 without login).</div>
+    <div class="card"><div class="card-hdr"><h3>New v4.0 Messages</h3><div class="ch-sub">Brand Picker + CS Guest Flow</div></div><div class="card-body" id="msgs-new"></div></div>
+  </div>
+</div>
+
+<!-- M5 -->
+<div class="page" id="page-m5">
+  <div class="ph">
+    <h1>🤖 M5 — AI Clarification Rules</h1>
+    <p>Required entities per intent and clarification questions. Clarification limit = <strong>1x per conversation</strong> (hardcoded).</p>
+    <div class="ph-tags"><span class="ph-tag tag-ok">✅ Already Available</span><span class="ph-tag tag-warn">Max Clarification = 1x — hardcoded, cannot be changed</span></div>
+  </div>
+  <div class="notice info" style="margin-bottom:16px;">ℹ️ AI only asks clarification once before falling back to menu options. Product recovery (A4/B4) is not counted in this limit.</div>
+  <div id="klarifCards"></div>
+</div>
+
+<!-- M6 -->
+<div class="page" id="page-m6">
+  <div class="ph"><h1>🚫 M6 — User Management / Spam</h1><p>Block and manage users who perform spam or manipulation.</p><div class="ph-tags"><span class="ph-tag tag-ok">✅ Already Available — No changes in v4.0</span></div></div>
+  <div class="card">
+    <div class="card-hdr"><div><h3>Blocked Users</h3><div class="ch-sub">#54–#57</div></div><button onclick="alert('Masukkan user_id yang akan diblokir.')" style="background:var(--red);border:none;color:#fff;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">+ Block User</button></div>
+    <div class="card-body" style="padding:0;">
+      <table class="user-table">
+        <tr><th>#</th><th>User ID</th><th>Name</th><th>Reason</th><th>Block Date</th><th>Action</th></tr>
+        <tr><td style="color:var(--text4);">54</td><td style="font-family:monospace;font-size:11px;">USR-2984</td><td>—</td><td>Spam 50+ messages/minute</td><td>May 10, 2026</td><td><button class="ub-btn" onclick="unblockUser(this,'USR-2984')">Unblock</button></td></tr>
+        <tr><td style="color:var(--text4);">55</td><td style="font-family:monospace;font-size:11px;">USR-1122</td><td>—</td><td>Order ID enumeration attempt</td><td>May 12, 2026</td><td><button class="ub-btn" onclick="unblockUser(this,'USR-1122')">Unblock</button></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- M7 -->
+<div class="page" id="page-m7">
+  <div class="ph"><h1>📊 M7 — Reporting & Analytics</h1><p>Monitor AI usage, intent accuracy, escalation rate, and catalog gap signals. Read-only dashboard.</p><div class="ph-tags"><span class="ph-tag" style="background:#1c1c3a;color:#a78bfa;">🔮 FUTURE — Not in v4.0 scope</span></div></div>
+  <div class="notice" style="background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.25);color:#c4b5fd;border-radius:7px;padding:14px 16px;margin-bottom:20px;">🔮 <strong>This module is planned for a future release.</strong> The mockup below shows the intended direction.</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-val">2,341</div><div class="stat-lbl">Total AI Requests</div><div class="stat-delta d-up">↑ 27% vs last month</div></div>
+    <div class="stat-card"><div class="stat-val">89.2%</div><div class="stat-lbl">Intent Accuracy</div><div class="stat-delta d-up">↑ 4.1% — target >85% ✓</div></div>
+    <div class="stat-card"><div class="stat-val">11.4%</div><div class="stat-lbl">CS Escalation Rate</div><div class="stat-delta d-dn">↓ 2.8% — moving toward target</div></div>
+    <div class="stat-card"><div class="stat-val">41.2%</div><div class="stat-lbl">Guest → Login Rate</div><div class="stat-delta d-up">↑ 6.5% vs last month</div></div>
+  </div>
+  <div class="card"><div class="card-hdr"><h3>Top Searched Keywords</h3><div class="ch-sub">Based on frequency — merchandising input</div></div><div class="card-body"><div id="topKeywords"></div></div></div>
+</div>
+
+</div></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── URL Hash Router ───────────────────────────────────────────────────────
+// Format: #pageId  or  #pageId/tabId
+// Examples: #m2  |  #m2/t-uc3  |  #m_brand  |  #m4/mt-cs
+function _updateHash(pageId, tabId){
+  var hash = '#' + pageId + (tabId ? '/' + tabId : '');
+  try {
+    history.replaceState(null, '', hash);
+  } catch(e) {
+    // Fallback for srcdoc/iframe contexts (e.g. Claude artifact viewer)
+    try { location.hash = hash; } catch(e2) { /* silent */ }
+  }
+  var disp = document.getElementById('currentHashDisplay');
+  if(disp) disp.textContent = hash;
+}
+function _showPageSilent(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('active'));
+  var pg = document.getElementById('page-'+id);
+  if(!pg) return false;
+  pg.classList.add('active');
+  // Activate matching sidebar item
+  document.querySelectorAll('.sb-item').forEach(function(s){
+    if(s.getAttribute('onclick') && s.getAttribute('onclick').includes("'"+id+"'")){
+      s.classList.add('active');
+    }
+  });
+  return true;
+}
+function _switchTabSilent(tabId){
+  var tc = document.getElementById(tabId);
+  if(!tc) return false;
+  // Find the tabs bar (previous sibling of first tab-content in the group)
+  var tabsBar = null;
+  var sib = tc.previousElementSibling;
+  while(sib){
+    if(sib.classList && sib.classList.contains('tabs')){ tabsBar = sib; break; }
+    sib = sib.previousElementSibling;
+  }
+  if(tabsBar){
+    tabsBar.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    tabsBar.querySelectorAll('.tab').forEach(function(t){
+      if(t.getAttribute('onclick') && t.getAttribute('onclick').includes("'"+tabId+"'")){
+        t.classList.add('active');
+      }
+    });
+  }
+  // Hide all sibling tab-contents
+  var parent = tc.parentElement;
+  parent.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  tc.classList.add('active');
+  return true;
+}
+function showPage(id, el){
+  _showPageSilent(id);
+  if(el) el.classList.add('active');
+  _updateHash(id, null);
+}
+function switchTab(el, id){
+  _switchTabSilent(id);
+  // Determine current page
+  var activePage = document.querySelector('.page.active');
+  var pageId = activePage ? activePage.id.replace('page-','') : '';
+  _updateHash(pageId, id);
+}
+function navigateTo(pageId, tabId){
+  if(!_showPageSilent(pageId)) return;
+  if(tabId) _switchTabSilent(tabId);
+  _updateHash(pageId, tabId||null);
+}
+// ── Boot: read hash on load ───────────────────────────────────────────────
+(function(){
+  function applyHash(){
+    var h = '';
+    try { h = location.hash.replace('#',''); } catch(e) {}
+    if(!h){
+      _updateHash('m1', null);
+      return;
+    }
+    var parts = h.split('/');
+    var pageId = parts[0];
+    var tabId  = parts[1] || null;
+    if(pageId) _showPageSilent(pageId);
+    if(tabId)  _switchTabSilent(tabId);
+    var disp = document.getElementById('currentHashDisplay');
+    if(disp) disp.textContent = '#' + h;
+  }
+  document.addEventListener('DOMContentLoaded', applyHash);
+  window.addEventListener('hashchange', applyHash);
+})();
+// ── Copy URL button (topbar) ──────────────────────────────────────────────
+function copyCurrentUrl(){
+  var disp = document.getElementById('currentHashDisplay');
+  var hash = disp ? disp.textContent : (location.hash || '#m1');
+  // Try to get real URL, fall back to just the hash
+  var url;
+  try {
+    url = location.href.split('#')[0] + hash;
+    if(url.indexOf('about:') === 0 || url.indexOf('srcdoc') > -1) throw new Error();
+  } catch(e) {
+    url = hash; // just copy the hash path
+  }
+  var btn = document.getElementById('copyUrlBtn');
+  var orig = btn.textContent;
+  navigator.clipboard.writeText(url).then(function(){
+    btn.textContent = '✓ Copied!';
+    btn.style.color = 'var(--green)';
+    setTimeout(function(){ btn.textContent = orig; btn.style.color=''; }, 1800);
+  }).catch(function(){
+    // Fallback: show the URL in a prompt
+    prompt('Copy this URL:', url);
+  });
+}
+function doSave(){
+  var btn=document.querySelector('.tb-save');
+  var msg=document.getElementById('savedMsg');
+  btn.style.opacity='.6';btn.textContent='⏳ Menyimpan...';
+  setTimeout(function(){btn.style.opacity='1';btn.textContent='💾 Save Changes';msg.style.display='inline';setTimeout(function(){msg.style.display='none';},2500);},900);
+}
+function updateToggle(el){
+  var lbl=document.getElementById('lbl-master-pills');
+  if(lbl)lbl.textContent=el.checked?'ON — Pills displayed':'OFF — All pills disembunyikan';
+}
+function addPill(){
+  var list=document.getElementById('pillList');
+  var idx=list.children.length+1;
+  var div=document.createElement('div');div.className='pill-item';
+  div.innerHTML='<span class="pi-drag">⠿</span><div class="pi-num">'+idx+'</div><div class="pi-ct"><input type="text" placeholder="Label pill" maxlength="20" style="width:160px;"><select><option value="cek_pesanan">cek_pesanan → A1 Track Order</option><option value="cari_produk">cari_produk → A2 Search</option><option value="rekomendasi">rekomendasi → A3 Recommendations</option><option value="bandingkan_produk">bandingkan_produk → A4 Compare</option><option value="cari_toko">cari_toko → A6 Find Store</option><option value="ajukan_cs">ajukan_cs → A7 Contact CS</option></select><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div><button class="pi-del" onclick="removePill(this)">✕</button>';
+  list.appendChild(div);
+  makePillDraggable(div);
+  renumberPills();
+}
+function removePill(btn){if(confirm('Hapus pill ini?')){btn.closest('.pill-item').remove();renumberPills();}}
+function renumberPills(){document.querySelectorAll('#pillList .pi-num').forEach(function(el,i){el.textContent=i+1;});}
+function delRow(btn){if(confirm('Hapus baris ini?'))btn.closest('tr').remove();}
+function unblockUser(btn,uid){if(confirm('Buka blokir user '+uid+'?'))btn.closest('tr').remove();}
+function filterBrandRows(cat){
+  document.querySelectorAll('#brandTable tr[data-bcat]').forEach(function(r){
+    var cats=r.getAttribute('data-bcat')||'';
+    r.style.display=(cat==='all'||cats.indexOf(cat)>=0)?'':'none';
+  });
+}
+function filterBrandSearch(val){
+  document.querySelectorAll('#brandTable tr[data-bcat]').forEach(function(r){
+    var n=r.querySelector('strong');
+    r.style.display=(!val||!n||n.textContent.toLowerCase().indexOf(val.toLowerCase())>=0)?'':'none';
+  });
+}
+
+// Schedule grid M3
+var days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+var activeDay=[true,true,true,true,true,false,false];
+var grid=document.getElementById('scheduleGrid');
+days.forEach(function(d,i){
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;align-items:center;gap:5px;';
+  var lbl=document.createElement('div');lbl.textContent=d;lbl.style.cssText='font-size:11px;color:var(--text3);font-weight:700;';
+  var tog=document.createElement('label');tog.className='toggle';
+  tog.innerHTML='<input type="checkbox" '+(activeDay[i]?'checked':'')+'><span class="ts"></span>';
+  wrap.appendChild(lbl);wrap.appendChild(tog);grid.appendChild(wrap);
+});
+
+// Holidays M3
+var holidays=[
+  {date:'01/01/2026',name:'New Year 2026'},
+  {date:'29/03/2026',name:'Good Friday'},
+  {date:'01/04/2026',name:'Eid al-Fitr 1447 H (Day 1)'},
+  {date:'02/04/2026',name:'Eid al-Fitr 1447 H (Day 2)'},
+  {date:'01/05/2026',name:'International Labor Day'},
+  {date:'29/05/2026',name:'Ascension Day of Jesus Christ'},
+  {date:'08/06/2026',name:'Idul Adha 1447 H'},
+  {date:'17/08/2026',name:'Indonesian Independence Day'},
+  {date:'25/12/2026',name:'Christmas Day'},
+];
+function renderHolidays(){
+  var list=document.getElementById('holidayList');list.innerHTML='';
+  holidays.forEach(function(h,i){
+    var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;';
+    row.innerHTML='<input type="text" value="'+h.date+'" style="width:112px;" placeholder="DD/MM/YYYY"><input type="text" value="'+h.name+'" style="flex:1;" placeholder="Holiday name"><button onclick="holidays.splice('+i+',1);renderHolidays();" style="background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--text4);padding:5px 8px;cursor:pointer;font-size:11px;">✕</button>';
+    list.appendChild(row);
+  });
+}
+function addHoliday(){holidays.push({date:'',name:''});renderHolidays();}
+renderHolidays();
+
+// Messages M4
+var messages={
+  greeting:[
+    {num:'24',name:'Greeting — Guest',flow:'A1/A2/A3→Step1',val:'Hello! How can I help? 👋'},
+    {num:'25',name:'Greeting — Login',flow:'A1/A2/A3→Step1',val:'Hello, {user_name}! How can I help today? 👋'},
+    {num:'37',name:'Guest Limit Reached',flow:'B0→Step6',val:'You have reached the 3-question guest limit. Log in to continue the conversation.'},
+    {num:'38',name:'Login Prompt — General',flow:'A1→Step3-GUEST',val:'For this feature, you need to log in first.'},
+    {num:'39',name:'Non-ID/EN Language Rejection',flow:'B0→Step2',val:'Sorry, this chatbot only supports Indonesian and English.'},
+    {num:'34',name:'Fallback — First (<50%)',flow:'B0→Step5',val:'Hmm, I do not fully understand. Can you explain more clearly? Or choose from the menu:'},
+    {num:'35',name:'Fallback — After 1x Clarification',flow:'B9→Step4',val:'Sorry, I still cannot help with that. Do you want me to connect you to CS?'},
+  ],
+  reko:[
+    {num:'45-Q',name:'Recommendation Hub Greeting',flow:'A3→Hub',val:'What product are you looking for today? 😊'},
+    {num:'26-Q1',name:'Q1 — Goal Selection Prompt',flow:'A3→Q1-1',val:'What do you want to improve? You can choose more than one.'},
+    {num:'27-Q1',name:'Q1 — BP Pre-fill Offer',flow:'A3→Q1-login',val:'Your skin profile is saved 🌸 {concern}. Use it now or choose manually?'},
+    {num:'28-Q1',name:'Q1 — Brand Step Prompt',flow:'A3→Q1-2',val:'Any brand preference? Optional — choose or skip.'},
+    {num:'29-Q1',name:'Q1 — Budget Step Prompt',flow:'A3→Q1-3',val:'What is your budget? 💰 We will filter suitable results.'},
+    {num:'30-Q2',name:'Q2 — Prompt Budget',flow:'A3→Q2-1',val:'What is your budget? 💰'},
+    {num:'31-Q2',name:'Q2 — Prompt Category',flow:'A3→Q2-2',val:'What category are you looking for?'},
+    {num:'32-Q3',name:'Q3 — Prompt Occasion',flow:'A3→Q3-1',val:'What occasion is the gift for? 🎁'},
+    {num:'33-Q3',name:'Q3 — Gift Budget Prompt',flow:'A3→Q3-2',val:'What is the gift budget? 🎀'},
+    {num:'34-Q4',name:'Q4 — Prompt Category',flow:'A3→Q4-1',val:'Which category for best-selling & top-rated products? ⭐'},
+    {num:'35-Q6',name:'Q6 — OOS Search Prompt',flow:'A3→Q6-1',val:'Which product is out of stock? Type the product or brand name.'},
+    {num:'42',name:'Beauty Profile Soft Prompt',flow:'A3→Hasil',val:'Complete your Beauty Profile for more accurate recommendations. [Complete Now]'},
+    {num:'43',name:'0 Results → Auto-Loosen',flow:'A3→EC',val:'No exact products for your choice. Showing the best products from {category}.'},
+    {num:'44-Q6',name:'Q6 — OOS Notification',flow:'A3→Q6',val:'⚠️ {product_name} is currently unavailable. Here are the best similar alternatives available now:'},
+  ],
+  cs:[
+    {num:'30',name:'Confirmation — Return/Refund',flow:'A7→Step2-LOGIN',val:'Do you want me to connect you to CS to help with the return/refund process?'},
+    {num:'31',name:'Confirmation — Cancellation',flow:'A7→Step2-LOGIN',val:'Do you want me to connect you to CS to help cancel the order?'},
+    {num:'32',name:'Konfirmasi — Pembayaran',flow:'A7→Step2-LOGIN',val:'Saya mengerti ada masalah dengan pembayaran. Biarkan saya sambungkan ke tim CS.'},
+    {num:'33',name:'Konfirmasi — Masalah Akun',flow:'A7→Step2-LOGIN',val:'Tim CS kami siap membantu masalah akunmu.'},
+    {num:'36-a',name:'CS Offline — Fallback Email',flow:'A7→offline',val:'CS is currently offline. This conversation will be sent to cs@sociolla.com and you will be contacted during working hours (Mon–Fri, 07.00–01.00 WIB).'},
+  ],
+  search:[
+    {num:'40',name:'Typo Correction Banner',flow:'A2→Step4-EC',val:"Showing results for '{corrected_term}'. Not what you meant? [Search '{original_input}']"},
+    {num:'41',name:'0 Search Results',flow:'A2→Step5',val:"Tidak ada produk untuk '{keyword}'. Coba kata kunci lain?"},
+  ],
+  new_v4:[
+    {num:'BP-1',name:'Prompt Brand Picker — Search A2',flow:'A2→Brand Filter',val:'Mau filter berdasarkan brand tertentu? Opsional — bisa lewati untuk lihat semua.',isNew:true},
+    {num:'BP-2',name:'Prompt Brand Picker — Q Flow',flow:'A3→Brand Step',val:'Any brand preference? Optional — choose or skip.',isNew:true},
+    {num:'BP-3',name:'All Brands Button Label',flow:'A2/A3→Brand Picker',val:'All Brands',isNew:true},
+    {num:'BP-4',name:'All Brands Sub-label',flow:'A2/A3→Brand Picker',val:'Show the best from all brands on Sociolla',isNew:true},
+    {num:'BP-5',name:'Skip Brand Picker Link',flow:'A2/A3→Brand Picker',val:'Skip — show all brands →',isNew:true},
+    {num:'CS-G1',name:'CS Guest — Ask Phone Number (CS active)',flow:'A7-GUEST→Step1',val:'Halo! Boleh minta nomor HP kamu? Nomor yang dipakai saat belanja online atau di toko Sociolla.',isNew:true},
+    {num:'CS-G2',name:'CS Guest — Ask Email (CS offline)',flow:'A7-GUEST→Step1-offline',val:'Tenang, pesanmu sudah kami terima 🌸 Tim CS kami akan membalas ke {email} maksimal dalam 1x24 jam. Nomor tiketmu: {ticket_num}',isNew:true},
+    {num:'CS-G3',name:'CS Guest — Skip Phone Link',flow:'A7-GUEST→Skip',val:'Tidak ingat / not punya nomor HP →',isNew:true},
+    {num:'CS-G4',name:'CS Guest — Konfirmasi Tiket',flow:'A7-GUEST→Tiket',val:'Our CS team will reply to {email} according to the queue. Your ticket number: {ticket_num}',isNew:true},
+  ]
+};
+
+function buildMsgList(msgs,containerId){
+  var c=document.getElementById(containerId);if(!c)return;
+  msgs.forEach(function(m){
+    var div=document.createElement('div');div.className='msg-item';
+    div.innerHTML='<div class="msg-hdr"><span class="msg-num">#'+m.num+'</span><span class="msg-name">'+m.name+'</span>'+(m.isNew?'<span class="msg-v4">v4.0 NEW</span>':'')+'<span class="msg-flow">'+m.flow+'</span></div><textarea rows="2" style="font-size:12px;">'+m.val+'</textarea>';
+    c.appendChild(div);
+  });
+}
+buildMsgList(messages.greeting,'msgs-greeting');
+buildMsgList(messages.reko,'msgs-reko');
+buildMsgList(messages.cs,'msgs-cs');
+buildMsgList(messages.search,'msgs-search');
+buildMsgList(messages.new_v4,'msgs-new');
+
+// M5 Clarification
+var klarif=[
+  {intent:'product_inquiry',num:'45–46',entity:'keyword_or_brand',q:'What product are you looking for? You can mention the product name, brand, or category.',flow:'B2→Step3'},
+  {intent:'recommendation',num:'47–48',entity:'intent (Q1/Q2/Q3/Q4/Q6)',q:'What should the recommendation be based on? For example: skin concern, budget, gift, best-selling products, or alternatives for out-of-stock products.',flow:'B3→A3 Hub'},
+  {intent:'store_locator',num:'49–50',entity:'location',q:'Which city or area do you want to search stores in?',flow:'B6→Step3'},
+  {intent:'product_compare',num:'51–52',entity:'min 2 product names',q:'Which products do you want to compare? Mention at least 2 product names.',flow:'B4→Step3'},
+];
+var kc=document.getElementById('klarifCards');
+klarif.forEach(function(k){
+  var div=document.createElement('div');div.className='card';div.style.marginBottom='14px';
+  div.innerHTML='<div class="card-hdr"><div><h3>'+k.intent+'</h3><div class="ch-sub">#'+k.num+' · Flow: '+k.flow+'</div></div></div><div class="card-body"><div class="form-row"><div><div class="form-label">Required Entities</div></div><div class="form-ctrl"><input type="text" value="'+k.entity+'" style="background:#1a1a2e;color:var(--text4);" readonly></div></div><div class="form-row" style="border-bottom:none;"><div><div class="form-label">Clarification Question</div><div class="form-sub">Max 200 characters</div></div><div class="form-ctrl"><textarea rows="2">'+k.q+'</textarea></div></div></div>';
+  kc.appendChild(div);
+});
+
+// M7 keywords
+var kws=[['serum niacinamide',89],['wardah lipstick',76],['sunscreen spf50',71],['retinol cream',58],['micellar water',47],['vitamin c serum',44],['skin toner',38],['acne skincare',34],['hair mask',28],['face moisturizer',22]];
+var kc2=document.getElementById('topKeywords');
+if(kc2)kws.forEach(function(k){
+  var max=kws[0][1];var row=document.createElement('div');row.className='bar-row';
+  row.innerHTML='<div class="bar-lbl" style="width:110px;font-size:10px;">'+k[0]+'</div><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(k[1]/max*100)+'%;background:#8b5cf6;">'+k[1]+'x</div></div>';
+  kc2.appendChild(row);
+});
+
+// CRUD helpers
+function _makeDraggable(tr){
+  tr.setAttribute('draggable','true');
+  tr.setAttribute('ondragstart','rowDragStart(event)');
+  tr.setAttribute('ondragover','rowDragOver(event)');
+  tr.setAttribute('ondragend','rowDragEnd(event)');
+  tr.setAttribute('ondrop','rowDrop(event)');
+}
+function addQ2BudgetRow(){
+  var tbl=document.getElementById('uc2BudgetTable');if(!tbl)return;
+  var nl=document.getElementById('budget-nolimit-uc2');
+  var tr=document.createElement('tr');
+  _makeDraggable(tr);
+  tr.innerHTML='<td><span class="drag-handle">⠿</span></td><td><input type="text" value="💰" style="width:26px;text-align:center;"></td><td><input type="text" placeholder="Rp 500rb – 1jt" style="width:100%;"></td><td><input type="number" placeholder="500000" style="width:100px;"></td><td><input type="number" placeholder="1000000" style="width:100px;"></td><td><select class="sel-sm" style="width:80px;"><option value="rating" selected>Rating</option><option value="review_count">Reviews</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td>';
+  if(nl)tbl.insertBefore(tr,nl);else tbl.appendChild(tr);
+}
+function addQ3BudgetRow(){
+  var tbl=document.getElementById('uc3BudgetTable');if(!tbl)return;
+  var tr=document.createElement('tr');
+  _makeDraggable(tr);
+  tr.innerHTML='<td><span class="drag-handle">⠿</span></td><td><input type="text" value="💰" style="width:26px;text-align:center;"></td><td><input type="text" placeholder="Di atas Rp 1jt" style="width:100%;"></td><td><input type="number" placeholder="1000000" style="width:95px;"></td><td><input type="text" placeholder="—" style="width:95px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td>';
+  tbl.appendChild(tr);
+}
+function addQ5CatRow(){
+  var tbl=document.getElementById('uc5CatTable');if(!tbl)return;
+  var tr=document.createElement('tr');
+  _makeDraggable(tr);
+  tr.innerHTML='<td><span class="drag-handle">⠿</span></td><td><input type="text" value="✨" style="width:26px;text-align:center;"></td><td><input type="text" placeholder="Label kategori" style="width:100%;"></td><td><input type="text" placeholder="Serum, moisturizer..." style="width:100%;"></td><td><select class="sel-sm"><option value="skincare">skincare</option><option value="haircare">haircare</option><option value="makeup">makeup</option><option value="bodycare">bodycare</option></select></td><td><select class="sel-sm" style="width:85px;"><option value="rating_x_review" selected>rating×reviews</option><option value="rating">rating only</option></select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td>';
+  tbl.appendChild(tr);
+}
+function addOccasionRow(){
+  var tbl=document.getElementById('occasionTable');if(!tbl)return;
+  var tr=document.createElement('tr');
+  tr.setAttribute('draggable','true');
+  tr.setAttribute('ondragstart','rowDragStart(event)');
+  tr.setAttribute('ondragover','rowDragOver(event)');
+  tr.setAttribute('ondragend','rowDragEnd(event)');
+  tr.setAttribute('ondrop','rowDrop(event)');
+  tr.innerHTML='<td><span class="drag-handle">⠿</span></td><td><input type="text" value="🎉" style="width:26px;text-align:center;"></td><td><input type="text" placeholder="Name occasion" style="width:100%;"></td><td><select class="sel-sm"><option value="gift_set_general" selected>gift_set_general</option><option value="gift_set_romantic">gift_set_romantic</option><option value="gift_set_luxury">gift_set_luxury</option><option value="skincare_set">skincare_set</option><option value="bodycare_set">bodycare_set</option></select></td><td><input type="text" placeholder="DD/MM" style="width:73px;"></td><td><input type="text" placeholder="DD/MM" style="width:73px;"></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td>';
+  tbl.appendChild(tr);
+}
+function addGoalRow(){
+  var tbl=document.getElementById('goalTable');if(!tbl)return;
+  var tr=document.createElement('tr');
+  tr.setAttribute('draggable','true');
+  tr.setAttribute('ondragstart','rowDragStart(event)');
+  tr.setAttribute('ondragover','rowDragOver(event)');
+  tr.setAttribute('ondragend','rowDragEnd(event)');
+  tr.setAttribute('ondrop','rowDrop(event)');
+  var skinOpts = getConcernOptsMulti('skincare',[]);
+  tr.innerHTML='<td><span class="drag-handle">⠿</span></td><td><input type="number" value="'+tbl.rows.length+'" style="width:42px;"></td><td><input type="text" value="✨" style="width:26px;text-align:center;font-size:15px;"></td><td><input type="text" placeholder="Goal label (everyday language)" style="width:100%;"></td><td><select class="sel-sm" onchange="updateConcernOpts(this)"><option value="skincare" selected>skincare</option><option value="makeup">makeup</option><option value="hair-care">hair-care</option><option value="body-care">body-care</option><!-- fragrance & tools-accessories removed — Q1 = skin/hair/body goal flow only. Decision 28 May 2026 --></select></td><td><select multiple class="sel-sm multi-concern" style="min-height:80px;">'+skinOpts+'</select></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td>';
+  tbl.appendChild(tr);
+}
+function addCatRow(){
+  var tbl=document.getElementById('catTable');if(!tbl)return;
+  var tr=document.createElement('tr');
+  tr.setAttribute('draggable','true');
+  tr.setAttribute('ondragstart','rowDragStart(event)');
+  tr.setAttribute('ondragover','rowDragOver(event)');
+  tr.setAttribute('ondragend','rowDragEnd(event)');
+  tr.setAttribute('ondrop','rowDrop(event)');
+  tr.innerHTML='<td><span class="drag-handle">⠿</span></td><td><input type="number" value="'+tbl.rows.length+'" style="width:42px;"></td><td><input type="text" placeholder="✨" style="width:26px;text-align:center;"></td><td><input type="text" placeholder="Name kategori" style="width:100%;"></td><td><span class="kb"><input type="text" placeholder="api_key" style="background:transparent;border:none;color:var(--text3);font-family:monospace;font-size:11px;width:110px;padding:0;"></span></td><td style="text-align:center;"><label class="toggle"><input type="checkbox"><span class="ts"></span></label></td><td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td><td><button class="pi-del" onclick="delRow(this)">✕</button></td>';
+  tbl.appendChild(tr);
+}
+
+// ── Drag-to-reorder for table rows ──────────────────────────────
+var _dragSrc = null;
+function rowDragStart(e){
+  _dragSrc = e.currentTarget;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function rowDragOver(e){
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  var row = e.currentTarget;
+  if(row !== _dragSrc && row.tagName === 'TR'){
+    document.querySelectorAll('tr.drag-over').forEach(function(r){r.classList.remove('drag-over');});
+    row.classList.add('drag-over');
+  }
+}
+function rowDragEnd(e){
+  e.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('tr.drag-over').forEach(function(r){r.classList.remove('drag-over');});
+  _dragSrc = null;
+}
+function rowDrop(e){
+  e.preventDefault();
+  var target = e.currentTarget;
+  if(_dragSrc && target !== _dragSrc && target.tagName === 'TR'){
+    var tbody = target.parentNode;
+    var rows = Array.from(tbody.querySelectorAll('tr[draggable]'));
+    var srcIdx = rows.indexOf(_dragSrc);
+    var tgtIdx = rows.indexOf(target);
+    if(srcIdx > -1 && tgtIdx > -1){
+      if(srcIdx < tgtIdx){
+        tbody.insertBefore(_dragSrc, target.nextSibling);
+      } else {
+        tbody.insertBefore(_dragSrc, target);
+      }
+      // Renumber
+      tbody.querySelectorAll('tr[draggable] input[type=number]').forEach(function(inp, i){
+        if(inp.closest('td') === inp.parentElement) inp.value = i + 1;
+      });
+    }
+  }
+  target.classList.remove('drag-over');
+}
+
+// ── Pill list drag (existing pill-item rows) ──────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  enablePillDrag();
+});
+function enablePillDrag(){
+  var list = document.getElementById('pillList');
+  if(!list) return;
+  list.querySelectorAll('.pill-item').forEach(function(item){
+    makePillDraggable(item);
+  });
+}
+function makePillDraggable(item){
+  item.addEventListener('dragstart', function(e){
+    e.dataTransfer.effectAllowed = 'move';
+    item.classList.add('dragging');
+    window._dragPill = item;
+  });
+  item.addEventListener('dragend', function(){
+    item.classList.remove('dragging');
+    window._dragPill = null;
+  });
+  item.addEventListener('dragover', function(e){
+    e.preventDefault();
+    if(window._dragPill && window._dragPill !== item){
+      var list = item.parentNode;
+      var items = Array.from(list.children);
+      var fromIdx = items.indexOf(window._dragPill);
+      var toIdx = items.indexOf(item);
+      if(fromIdx < toIdx) list.insertBefore(window._dragPill, item.nextSibling);
+      else list.insertBefore(window._dragPill, item);
+      renumberPills();
+    }
+  });
+}
+
+// ── Concern opts updater by category ─────────────────────────────
+var CONCERN_BY_CAT = {
+  'skincare': [
+    'kulit_normal','kulit_kering','kulit_berminyak','kulit_kombinasi','kulit_sensitif',
+    'jerawat','garis_halus','flek_hitam','pori_besar','kulit_kusam','kantung_mata_gelap',
+    'komedo','selulit','stretch_marks'
+  ],
+  'hair-care': [
+    'rambut_hitam','rambut_cokelat','rambut_diwarnai','rambut_normal','rambut_lurus',
+    'rambut_keriting','rambut_berombak','kulit_kepala_berminyak','kulit_kepala_berketombe',
+    'rambut_rontok','rambut_kusam','rambut_bercabang','rambut_frizzy','rambut_mudah_patah',
+    'rambut_beruban','rambut_sulit_diatur'
+  ],
+  'body-care': [
+    'kulit_tubuh_normal','kulit_tubuh_kering','kulit_tubuh_sensitif','kulit_bersisik',
+    'kulit_kasar','kulit_kusam_tubuh','kulit_kemerahan','jerawat_punggung','ketiak_gelap'
+  ],
+  'makeup': ['brightening','coverage','long_lasting','natural_look','lip_color','eye_makeup'],
+  'fragrance': ['floral','fresh_citrus','woody','sweet_gourmand','musky_powdery','aquatic'],
+};
+function getConcernOpts(cat, selectedVal){
+  var opts = CONCERN_BY_CAT[cat] || CONCERN_BY_CAT['skincare'];
+  return opts.map(function(o){
+    return '<option value="'+o+'"'+(o===selectedVal?' selected':'')+'>'+o+'</option>';
+  }).join('');
+}
+function getConcernOptsMulti(cat, selectedVals){
+  var opts = CONCERN_BY_CAT[cat] || CONCERN_BY_CAT['skincare'];
+  if(!selectedVals || !selectedVals.length) selectedVals = [opts[0]];
+  return opts.map(function(o){
+    var sel = selectedVals.indexOf(o) > -1 ? ' selected' : '';
+    return '<option value="'+o+'"'+sel+'>'+o+'</option>';
+  }).join('');
+}
+function updateConcernOpts(catSel){
+  var row = catSel.closest('tr');
+  if(!row) return;
+  var concernSel = row.querySelector('select.multi-concern');
+  if(!concernSel) return;
+  var currentVals = Array.from(concernSel.selectedOptions).map(function(o){return o.value;});
+  concernSel.innerHTML = getConcernOptsMulti(catSel.value, currentVals);
+}
+
+function addIntentCard(){
+  var tbl = document.getElementById('intentHubTable'); if(!tbl) return;
+  var tr = document.createElement('tr');
+  _makeDraggable(tr);
+  var ucSel = '<select class="sel-sm" style="width:60px;"><option value="Q1" selected>Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option><option value="Q5">Q5</option><option value="Q6">Q6</option></select>';
+  tr.innerHTML = '<td><span class="drag-handle">⠿</span></td>'
+    + '<td><input type="text" value="✨" style="width:34px;text-align:center;font-size:15px;"></td>'
+    + '<td><input type="text" placeholder="Card title (max 28 chars)" style="width:100%;" maxlength="28"></td>'
+    + '<td><input type="text" placeholder="Subtitle (max 55 chars)" style="width:100%;" maxlength="55"></td>'
+    + '<td><textarea class="intent-payload" rows="2" spellcheck="false" placeholder=\'{"flow":"Q1","intent":"custom","step":"start"}\'></textarea></td>'
+    + '<td style="text-align:center;"><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></td>'
+    + '<td style="text-align:center;">' + ucSel + '</td>';
+  tbl.appendChild(tr);
+  // init payload validator on the new textarea
+  var newTa = tr.querySelector('textarea.intent-payload');
+  if(newTa) _initPayload(newTa);
+}
+
+function validatePayload(ta){
+  var val = ta.value.trim();
+  var status = ta.nextElementSibling;
+  if(!status || !status.classList.contains('payload-status')) return;
+  if(!val){ ta.className='intent-payload'; status.textContent=''; status.className='payload-status'; return; }
+  // try JSON parse
+  if(val.startsWith('{') || val.startsWith('[')){
+    try{
+      JSON.parse(val);
+      ta.classList.remove('json-err'); ta.classList.add('json-ok');
+      var keys = Object.keys(JSON.parse(val));
+      status.textContent = '✓ Valid JSON · keys: ' + keys.join(', ');
+      status.className = 'payload-status ok';
+    } catch(e){
+      ta.classList.remove('json-ok'); ta.classList.add('json-err');
+      status.textContent = '✗ ' + e.message.replace('JSON.parse: ','');
+      status.className = 'payload-status err';
+    }
+  } else {
+    ta.classList.remove('json-ok','json-err');
+    status.textContent = '· plain text — ' + val.length + ' chars';
+    status.className = 'payload-status txt';
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  // attach validator to all existing payload textareas
+  document.querySelectorAll('textarea.intent-payload').forEach(function(ta){
+    // insert status span after textarea
+    var sp = document.createElement('div');
+    sp.className = 'payload-status';
+    ta.parentNode.insertBefore(sp, ta.nextSibling);
+    ta.addEventListener('input', function(){ validatePayload(ta); });
+    validatePayload(ta); // run once on load
+  });
+});
+// helper: wrap new payload textarea with validator
+function _initPayload(ta){
+  var sp = document.createElement('div');
+  sp.className = 'payload-status';
+  ta.parentNode.insertBefore(sp, ta.nextSibling);
+  ta.addEventListener('input', function(){ validatePayload(ta); });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('select.multi-concern').forEach(function(sel){
+    var hint = document.createElement('div');
+    hint.className = 'multi-hint';
+    hint.textContent = 'Ctrl+click to select more than 1';
+    sel.parentNode.insertBefore(hint, sel.nextSibling);
+  });
+});
+
+</script>
+</body>
+</html>
